@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
+import net.minecraft.component.type.FoodComponent;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.item.Item;
@@ -43,8 +44,17 @@ public class RedStickMod implements ModInitializer {
             new GlowingObsidianBlock(AbstractBlock.Settings.create()
                     .requiresTool().strength(50.0F, 1200.0F).luminance(state -> 12)));
 
+    public static final Item CHICKEN = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "chicken"),
+            new Item(new Item.Settings().food(
+                    new FoodComponent.Builder().nutrition(6).saturationModifier(0.6F).build())));
+
     @Override
     public void onInitialize() {
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FOOD_AND_DRINK)
+                .register(entries -> entries.add(CHICKEN));
+
         Item glowingObsidianItem = Registry.register(Registries.ITEM,
                 Identifier.of(MOD_ID, "glowing_obsidian"),
                 new BlockItem(GLOWING_OBSIDIAN, new Item.Settings()));
