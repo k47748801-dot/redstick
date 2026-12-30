@@ -16,4 +16,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: redstick-mod
-          path: build/libs/redstick-1.0.0.jar
+          path: build/libs/redstick-1.1.0.jar
