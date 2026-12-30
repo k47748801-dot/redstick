@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,3 +19,11 @@ jobs:
         with:
           name: redstick-mod
           path: build/libs/redstick-1.2.0.jar
+      - name: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd build/libs
+          zip diamond-mod.zip redstick-1.2.0.jar
+          gh release create v1.2.0 redstick-1.2.0.jar diamond-mod.zip --target "$GITHUB_SHA" --title "Mod 1.2.0" --notes "Minecraft 1.21.1 Fabric" \
+            || gh release upload v1.2.0 redstick-1.2.0.jar diamond-mod.zip --clobber
