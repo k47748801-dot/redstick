@@ -2,7 +2,7 @@ plugins {
     id 'fabric-loom' version '1.7-SNAPSHOT'
 }
 
-version = '1.5.0'
+version = '1.6.0'
 group = 'com.example.redstick'
 
 dependencies {
@@ -15,4 +15,12 @@ dependencies {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 21
+}
+
+loom {
+    runs {
+        client {
+            if (System.getenv('SMOKE')) vmArg '-Dredstick.smoke=true'
+        }
+    }
 }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "redstick:block/electric_panel"
+    },
+    "facing=east": {
+      "model": "redstick:block/electric_panel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "redstick:block/electric_panel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "redstick:block/electric_panel",
+      "y": 270
+    }
+  }
+}

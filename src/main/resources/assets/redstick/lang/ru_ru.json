@@ -11,5 +11,7 @@
   "block.redstick.ruby_ore": "Рубиновая руда",
   "block.redstick.deepslate_ruby_ore": "Глубинносланцевая рубиновая руда",
   "block.redstick.glowing_obsidian": "Светящийся обсидиан",
-  "item.redstick.chicken": "Курица"
+  "item.redstick.chicken": "Курица",
+  "block.redstick.electric_panel": "Электрощиток",
+  "subtitles.redstick.zap": "Удар током"
 }

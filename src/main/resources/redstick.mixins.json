@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.example.redstick.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PlayerEntityMixin"
+  ],
+  "client": [
+    "LivingEntityRendererMixin",
+    "PlayerEntityModelMixin",
+    "KeyboardInputMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

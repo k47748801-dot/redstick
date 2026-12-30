@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.component.type.FoodComponent;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.mob.MobEntity;
@@ -50,8 +51,24 @@ public class RedStickMod implements ModInitializer {
             new Item(new Item.Settings().food(
                     new FoodComponent.Builder().nutrition(6).saturationModifier(0.6F).build())));
 
+    public static final SoundEvent ZAP = Registry.register(
+            Registries.SOUND_EVENT,
+            Identifier.of(MOD_ID, "zap"),
+            SoundEvent.of(Identifier.of(MOD_ID, "zap")));
+
+    public static final Block ELECTRIC_PANEL = Registry.register(
+            Registries.BLOCK,
+            Identifier.of(MOD_ID, "electric_panel"),
+            new ElectricPanelBlock(AbstractBlock.Settings.create().strength(2.0F).nonOpaque()));
+
     @Override
     public void onInitialize() {
+        Item panelItem = Registry.register(Registries.ITEM,
+                Identifier.of(MOD_ID, "electric_panel"),
+                new BlockItem(ELECTRIC_PANEL, new Item.Settings()));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL)
+                .register(entries -> entries.add(panelItem));
+
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FOOD_AND_DRINK)
                 .register(entries -> entries.add(CHICKEN));
 

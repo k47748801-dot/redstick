@@ -11,5 +11,7 @@
   "block.redstick.ruby_ore": "Ruby Ore",
   "block.redstick.deepslate_ruby_ore": "Deepslate Ruby Ore",
   "block.redstick.glowing_obsidian": "Glowing Obsidian",
-  "item.redstick.chicken": "Chicken"
+  "item.redstick.chicken": "Chicken",
+  "block.redstick.electric_panel": "Electric Panel",
+  "subtitles.redstick.zap": "Electric shock"
 }

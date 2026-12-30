@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "front": "redstick:block/electric_panel_front",
+    "side": "redstick:block/electric_panel_side",
+    "particle": "redstick:block/electric_panel_side"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        3,
+        11
+      ],
+      "to": [
+        15,
+        13,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#front",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

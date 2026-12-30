@@ -1,0 +1,8 @@
+{
+  "zap": {
+    "sounds": [
+      "redstick:zap"
+    ],
+    "subtitle": "subtitles.redstick.zap"
+  }
+}
