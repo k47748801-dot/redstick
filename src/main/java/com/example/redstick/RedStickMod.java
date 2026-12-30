@@ -30,8 +30,16 @@ public class RedStickMod implements ModInitializer {
             Identifier.of(MOD_ID, "bisacodyl"),
             new PillsItem(new Item.Settings().maxDamage(30)));
 
+    public static final Item DIAMOND_INGOT = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "diamond_ingot"),
+            new Item(new Item.Settings()));
+
     @Override
     public void onInitialize() {
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS)
+                .register(entries -> entries.add(DIAMOND_INGOT));
+
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FOOD_AND_DRINK)
                 .register(entries -> entries.add(BISACODYL));
 
