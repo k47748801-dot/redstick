@@ -1,0 +1,72 @@
+package com.example.redstick;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroups;
+import net.minecraft.item.Items;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.BlockPos;
+
+import java.util.List;
+
+public class RedStickMod implements ModInitializer {
+    public static final String MOD_ID = "redstick";
+
+    public static final Item RED_STICK = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "red_stick"),
+            new Item(new Item.Settings().maxCount(1)));
+
+    @Override
+    public void onInitialize() {
+        // Творческое меню, вкладка "Инструменты"
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS)
+                .register(entries -> entries.add(RED_STICK));
+
+        // ПКМ по мобу
+        UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+            if (player.isSpectator()
+                    || !player.getStackInHand(hand).isOf(RED_STICK)
+                    || !(entity instanceof MobEntity mob)
+                    || !mob.isAlive()) {
+                return ActionResult.PASS;
+            }
+            if (world.isClient) {
+                return ActionResult.SUCCESS;
+            }
+
+            BlockPos pos = mob.getBlockPos();
+            if (!world.getBlockState(pos).isReplaceable()) {
+                pos = pos.up();
+            }
+            if (!world.getBlockState(pos).isReplaceable()) {
+                return ActionResult.FAIL;
+            }
+
+            BlockPos target = pos;
+            List<BlockState> states = Registries.BLOCK.stream()
+                    .filter(block -> block.asItem() != Items.AIR)       // без технических блоков
+                    .filter(block -> block.getHardness() >= 0)          // без бедрока, барьера и т.п.
+                    .filter(block -> block.isEnabled(world.getEnabledFeatures()))
+                    .map(Block::getDefaultState)
+                    .filter(state -> state.canPlaceAt(world, target))
+                    .toList();
+
+            if (states.isEmpty()) {
+                return ActionResult.FAIL;
+            }
+
+            mob.discard();
+            world.setBlockState(target, states.get(world.random.nextInt(states.size())));
+            return ActionResult.SUCCESS;
+        });
+    }
+}
