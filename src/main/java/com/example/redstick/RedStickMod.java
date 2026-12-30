@@ -37,6 +37,7 @@ public class RedStickMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        Ruby.init();
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS)
                 .register(entries -> entries.add(DIAMOND_INGOT));
 

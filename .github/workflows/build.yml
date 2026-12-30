@@ -18,12 +18,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: redstick-mod
-          path: build/libs/redstick-1.2.1.jar
+          path: build/libs/redstick-1.3.0.jar
       - name: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd build/libs
-          zip diamond-mod.zip redstick-1.2.1.jar
-          gh release create v1.2.1 redstick-1.2.1.jar diamond-mod.zip --target "$GITHUB_SHA" --title "Mod 1.2.1" --notes "Minecraft 1.21.1 Fabric" \
-            || gh release upload v1.2.1 redstick-1.2.1.jar diamond-mod.zip --clobber
+          zip diamond-mod.zip redstick-1.3.0.jar
+          gh release create v1.3.0 redstick-1.3.0.jar diamond-mod.zip --target "$GITHUB_SHA" --title "Mod 1.3.0" --notes "Minecraft 1.21.1 Fabric" \
+            || gh release upload v1.3.0 redstick-1.3.0.jar diamond-mod.zip --clobber

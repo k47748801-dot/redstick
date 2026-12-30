@@ -1,5 +1,13 @@
 {
   "item.redstick.red_stick": "Красная палка",
   "item.redstick.bisacodyl": "Bisacodyl",
-  "item.redstick.diamond_ingot": "Алмазный слиток"
+  "item.redstick.diamond_ingot": "Алмазный слиток",
+  "item.redstick.ruby": "Рубин",
+  "item.redstick.ruby_sword": "Рубиновый меч",
+  "item.redstick.ruby_pickaxe": "Рубиновая кирка",
+  "item.redstick.ruby_axe": "Рубиновый топор",
+  "item.redstick.ruby_shovel": "Рубиновая лопата",
+  "item.redstick.ruby_hoe": "Рубиновая мотыга",
+  "block.redstick.ruby_ore": "Рубиновая руда",
+  "block.redstick.deepslate_ruby_ore": "Глубинносланцевая рубиновая руда"
 }

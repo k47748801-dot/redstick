@@ -1,5 +1,13 @@
 {
   "item.redstick.red_stick": "Red Stick",
   "item.redstick.bisacodyl": "Bisacodyl",
-  "item.redstick.diamond_ingot": "Diamond Ingot"
+  "item.redstick.diamond_ingot": "Diamond Ingot",
+  "item.redstick.ruby": "Ruby",
+  "item.redstick.ruby_sword": "Ruby Sword",
+  "item.redstick.ruby_pickaxe": "Ruby Pickaxe",
+  "item.redstick.ruby_axe": "Ruby Axe",
+  "item.redstick.ruby_shovel": "Ruby Shovel",
+  "item.redstick.ruby_hoe": "Ruby Hoe",
+  "block.redstick.ruby_ore": "Ruby Ore",
+  "block.redstick.deepslate_ruby_ore": "Deepslate Ruby Ore"
 }
