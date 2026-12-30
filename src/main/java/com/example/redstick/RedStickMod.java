@@ -3,7 +3,9 @@ package com.example.redstick;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
+import net.minecraft.item.BlockItem;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.item.Item;
@@ -35,8 +37,20 @@ public class RedStickMod implements ModInitializer {
             Identifier.of(MOD_ID, "diamond_ingot"),
             new Item(new Item.Settings()));
 
+    public static final Block GLOWING_OBSIDIAN = Registry.register(
+            Registries.BLOCK,
+            Identifier.of(MOD_ID, "glowing_obsidian"),
+            new GlowingObsidianBlock(AbstractBlock.Settings.create()
+                    .requiresTool().strength(50.0F, 1200.0F).luminance(state -> 12)));
+
     @Override
     public void onInitialize() {
+        Item glowingObsidianItem = Registry.register(Registries.ITEM,
+                Identifier.of(MOD_ID, "glowing_obsidian"),
+                new BlockItem(GLOWING_OBSIDIAN, new Item.Settings()));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS)
+                .register(entries -> entries.add(glowingObsidianItem));
+
         Ruby.init();
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS)
                 .register(entries -> entries.add(DIAMOND_INGOT));
