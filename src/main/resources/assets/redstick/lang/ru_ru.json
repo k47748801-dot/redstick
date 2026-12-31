@@ -13,5 +13,10 @@
   "block.redstick.glowing_obsidian": "Светящийся обсидиан",
   "item.redstick.chicken": "Курица",
   "block.redstick.electric_panel": "Электрощиток",
-  "subtitles.redstick.zap": "Удар током"
+  "subtitles.redstick.zap": "Удар током",
+  "item.redstick.box": "Коробка",
+  "item.redstick.box.hint": "Shift + ПКМ — открыть",
+  "redstick.box.prev": "Назад",
+  "redstick.box.next": "Дальше",
+  "redstick.box.page": "Страница %s из %s"
 }

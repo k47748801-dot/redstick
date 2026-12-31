@@ -61,8 +61,16 @@ public class RedStickMod implements ModInitializer {
             Identifier.of(MOD_ID, "electric_panel"),
             new ElectricPanelBlock(AbstractBlock.Settings.create().strength(2.0F).nonOpaque()));
 
+    public static final Item BOX = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "box"),
+            new BoxItem(new Item.Settings().maxCount(1)));
+
     @Override
     public void onInitialize() {
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL)
+                .register(entries -> entries.add(BOX));
+
         Item panelItem = Registry.register(Registries.ITEM,
                 Identifier.of(MOD_ID, "electric_panel"),
                 new BlockItem(ELECTRIC_PANEL, new Item.Settings()));

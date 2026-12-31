@@ -13,5 +13,10 @@
   "block.redstick.glowing_obsidian": "Glowing Obsidian",
   "item.redstick.chicken": "Chicken",
   "block.redstick.electric_panel": "Electric Panel",
-  "subtitles.redstick.zap": "Electric shock"
+  "subtitles.redstick.zap": "Electric shock",
+  "item.redstick.box": "Box",
+  "item.redstick.box.hint": "Shift + right click to open",
+  "redstick.box.prev": "Back",
+  "redstick.box.next": "Next",
+  "redstick.box.page": "Page %s of %s"
 }
