@@ -11,7 +11,8 @@
     "LivingEntityRendererMixin",
     "PlayerEntityModelMixin",
     "KeyboardInputMixin",
-    "HeldItemRendererMixin"
+    "HeldItemRendererMixin",
+    "SpinMixin"
   ],
   "injectors": {
     "defaultRequire": 1

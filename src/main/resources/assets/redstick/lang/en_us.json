@@ -24,5 +24,8 @@
   "item.redstick.infinite_totem": "Infinite Totem",
   "item.redstick.infinite_totem.hint": "Saves you and is never used up",
   "item.redstick.pistol": "Pistol",
-  "item.redstick.pistol.hint": "Right click to shoot. Infinite ammo"
+  "item.redstick.pistol.hint": "Right click to shoot. Infinite ammo",
+  "item.redstick.boomerang": "Boomerang Pickaxe",
+  "item.redstick.boomerang.hint": "Press / to throw",
+  "entity.redstick.boomerang": "Boomerang"
 }

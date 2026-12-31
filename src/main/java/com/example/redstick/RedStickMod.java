@@ -6,6 +6,12 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
+import net.minecraft.item.PickaxeItem;
+import net.minecraft.item.ToolMaterials;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnGroup;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.component.type.FoodComponent;
 import net.minecraft.block.BlockState;
@@ -81,8 +87,26 @@ public class RedStickMod implements ModInitializer {
             Identifier.of(MOD_ID, "pistol"),
             new PistolItem(new Item.Settings().maxCount(1)));
 
+    public static final Item BOOMERANG = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "boomerang"),
+            new BoomerangItem(new Item.Settings().attributeModifiers(
+                    PickaxeItem.createAttributeModifiers(ToolMaterials.DIAMOND, 1.0F, -2.8F))));
+
+    public static final EntityType<BoomerangEntity> BOOMERANG_ENTITY = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(MOD_ID, "boomerang"),
+            EntityType.Builder.<BoomerangEntity>create(BoomerangEntity::new, SpawnGroup.MISC)
+                    .dimensions(0.8F, 0.3F).maxTrackingRange(8).trackingTickInterval(1).build("boomerang"));
+
     @Override
     public void onInitialize() {
+        PayloadTypeRegistry.playC2S().register(ThrowPayload.ID, ThrowPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(ThrowPayload.ID,
+                (payload, context) -> BoomerangEntity.launch(context.player()));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS)
+                .register(entries -> entries.add(BOOMERANG));
+
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
                 .register(entries -> entries.add(PISTOL));
 

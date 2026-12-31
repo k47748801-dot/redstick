@@ -1,6 +1,8 @@
 package com.example.redstick;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.option.Perspective;
@@ -11,6 +13,23 @@ public class RedStickClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        EntityRendererRegistry.register(RedStickMod.BOOMERANG_ENTITY, BoomerangRenderer::new);
+
+        // Кнопка "/" с киркой-бумерангом в руке бросает её (чат не открывается)
+        ClientTickEvents.START_CLIENT_TICK.register(client -> {
+            if (client.player == null || client.currentScreen != null
+                    || !client.player.getMainHandStack().isOf(RedStickMod.BOOMERANG)) {
+                return;
+            }
+            boolean pressed = false;
+            while (client.options.commandKey.wasPressed()) {
+                pressed = true;
+            }
+            if (pressed) {
+                ClientPlayNetworking.send(new ThrowPayload());
+            }
+        });
+
         // Во время раггдола показываем персонажа со стороны
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             boolean ragdoll = client.player instanceof Ragdoll r && r.redstick$getRagdoll() > 0;
