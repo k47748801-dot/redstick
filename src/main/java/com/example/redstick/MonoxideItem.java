@@ -27,6 +27,8 @@ import java.util.List;
 public class MonoxideItem extends Item {
     /** По этому модификатору клиент понимает, что моба надо искажать. */
     public static final Identifier DISTORT = Identifier.of(RedStickMod.MOD_ID, "distort");
+    public static final Identifier MEMO = Identifier.of(RedStickMod.MOD_ID, "memo");
+    public static final Identifier BLADE = Identifier.of(RedStickMod.MOD_ID, "blade");
     private static final List<Victim> ACTIVE = new ArrayList<>();
 
     private static final class Victim {
@@ -35,6 +37,7 @@ public class MonoxideItem extends Item {
         final Vec3d pos;
         final boolean hadNoAi;
         final int duration;
+        Identifier style = DISTORT;
         int ticks;
 
         Victim(MobEntity mob, PlayerEntity player, int duration) {
@@ -62,7 +65,7 @@ public class MonoxideItem extends Item {
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> ACTIVE.clear());
     }
 
-    public static void register(Item monoxide, SoundEvent sound, int duration) {
+    public static void register(Item monoxide, SoundEvent sound, int duration, Identifier style) {
         UseEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
             if (player.isSpectator() || !player.getStackInHand(hand).isOf(monoxide)
                     || !(entity instanceof MobEntity mob) || !mob.isAlive()) {
@@ -70,7 +73,9 @@ public class MonoxideItem extends Item {
             }
             if (world instanceof ServerWorld server && ACTIVE.stream().noneMatch(v -> v.mob == mob)) {
                 mob.addCommandTag(RedStickMod.DEFUSED);
-                ACTIVE.add(new Victim(mob, player, duration));
+                Victim victim = new Victim(mob, player, duration);
+                victim.style = style;
+                ACTIVE.add(victim);
                 mob.setAiDisabled(true);
                 server.playSound(null, mob.getX(), mob.getY(), mob.getZ(),
                         sound, SoundCategory.PLAYERS, 1.0F, 1.0F);
@@ -86,12 +91,27 @@ public class MonoxideItem extends Item {
         }
         EntityAttributeInstance scale = mob.getAttributeInstance(EntityAttributes.GENERIC_SCALE);
         if (scale != null) {
-            scale.removeModifier(DISTORT);
+            scale.removeModifier(v.style);
         }
         var random = world.getRandom();
         if (--v.ticks > 0) {
             // Искажение усиливается к концу
             double power = 1.0 - (double) v.ticks / v.duration;
+            if (v.style.equals(MEMO)) {
+                // Memoxide: моб сжимается, взлетает по спирали и "стирается из памяти"
+                if (scale != null) {
+                    scale.addTemporaryModifier(new EntityAttributeModifier(MEMO, -0.85 * power,
+                            EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                }
+                double angle = v.ticks * 0.6;
+                mob.requestTeleport(v.pos.x + Math.cos(angle) * power, v.pos.y + power * 2.5,
+                        v.pos.z + Math.sin(angle) * power);
+                world.spawnParticles(ParticleTypes.ENCHANT, mob.getX(), mob.getBodyY(0.5), mob.getZ(),
+                        25, 0.4, 0.5, 0.4, 0.6);
+                world.spawnParticles(ParticleTypes.SCULK_SOUL, v.pos.x, v.pos.y + 0.3, v.pos.z,
+                        2, 0.4, 0.1, 0.4, 0.02);
+                return false;
+            }
             if (scale != null) {
                 scale.addTemporaryModifier(new EntityAttributeModifier(DISTORT,
                         (random.nextDouble() - 0.4) * (0.6 + power * 2),
@@ -112,6 +132,7 @@ public class MonoxideItem extends Item {
             return false;
         }
         mob.setInvisible(false);
+        mob.setNoGravity(false);
         mob.setAiDisabled(v.hadNoAi);
         mob.timeUntilRegen = 0;
         mob.damage(world.getDamageSources().playerAttack(v.player), Float.MAX_VALUE);

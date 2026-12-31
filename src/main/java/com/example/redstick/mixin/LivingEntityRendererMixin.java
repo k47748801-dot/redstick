@@ -17,7 +17,7 @@ public class LivingEntityRendererMixin {
     @Unique
     private boolean redstick$sooty;
     @Unique
-    private boolean redstick$distorted;
+    private int redstick$style;
 
     @Inject(method = "render(Lnet/minecraft/entity/LivingEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V", at = @At("HEAD"))
     private void redstick$remember(LivingEntity entity, float yaw, float tickDelta, MatrixStack matrices,
@@ -26,13 +26,35 @@ public class LivingEntityRendererMixin {
 
         // monoxide.exe: модель растягивается и сплющивается
         var scale = entity.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_SCALE);
-        redstick$distorted = scale != null && scale.getModifier(com.example.redstick.MonoxideItem.DISTORT) != null;
+        redstick$style = 0;
+        if (scale != null) {
+            if (scale.getModifier(com.example.redstick.MonoxideItem.DISTORT) != null) redstick$style = 1;
+            if (scale.getModifier(com.example.redstick.MonoxideItem.MEMO) != null) redstick$style = 2;
+            if (scale.getModifier(com.example.redstick.MonoxideItem.BLADE) != null) redstick$style = 3;
+        }
         matrices.push();
-        if (redstick$distorted) {
-            var random = entity.getRandom();
+        var random = entity.getRandom();
+        float time = entity.age + tickDelta;
+        float middle = entity.getHeight() / 2;
+        if (redstick$style == 1) {
+            // monoxide.exe: растягивается и сплющивается
             matrices.translate((random.nextFloat() - 0.5F) * 0.3F, 0, (random.nextFloat() - 0.5F) * 0.3F);
             matrices.scale(0.3F + random.nextFloat() * 1.8F, 0.3F + random.nextFloat() * 1.8F,
                     0.3F + random.nextFloat() * 1.8F);
+        } else if (redstick$style == 2) {
+            // Memoxide: плоская картинка, которая кувыркается
+            matrices.translate(0, middle, 0);
+            matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Y.rotationDegrees(time * 35));
+            matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Z.rotationDegrees(time * 22));
+            matrices.scale(1.3F, 1.0F, 0.06F);
+            matrices.translate(0, -middle, 0);
+        } else if (redstick$style == 3) {
+            // Клинок: рывки вбок и наклоны
+            matrices.translate((random.nextInt(3) - 1) * 0.5F, 0, 0);
+            matrices.translate(0, middle, 0);
+            matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Z
+                    .rotationDegrees((random.nextInt(3) - 1) * 40));
+            matrices.translate(0, -middle, 0);
         }
     }
 
@@ -41,8 +63,15 @@ public class LivingEntityRendererMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/model/EntityModel;render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumer;III)V"),
             index = 4)
     private int redstick$tint(int color) {
-        if (redstick$distorted) {
+        long step = System.currentTimeMillis() / 100;
+        if (redstick$style == 1) {
             return 0xFF000000 | (int) (System.nanoTime() / 1000 % 0xFFFFFF);
+        }
+        if (redstick$style == 2) {
+            return step % 2 == 0 ? 0xFF30FF60 : 0xFF103018;
+        }
+        if (redstick$style == 3) {
+            return new int[]{0xFFFFFFFF, 0xFFFF3030, 0xFF30E0FF}[(int) (step % 3)];
         }
         return redstick$sooty ? 0xFF262220 : color;
     }

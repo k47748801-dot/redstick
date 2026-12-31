@@ -140,8 +140,8 @@ public class RedStickMod implements ModInitializer {
     @Override
     public void onInitialize() {
         MonoxideItem.init();
-        MonoxideItem.register(MONOXIDE, MONOXIDE_SOUND, 60);
-        MonoxideItem.register(MEMOXIDE, MEMOXIDE_SOUND, 88);
+        MonoxideItem.register(MONOXIDE, MONOXIDE_SOUND, 60, MonoxideItem.DISTORT);
+        MonoxideItem.register(MEMOXIDE, MEMOXIDE_SOUND, 88, MonoxideItem.MEMO);
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
                 .register(entries -> entries.add(MEMOXIDE));
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)

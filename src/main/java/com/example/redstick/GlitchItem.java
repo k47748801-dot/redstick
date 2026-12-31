@@ -2,6 +2,8 @@ package com.example.redstick;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.attribute.EntityAttributeModifier;
+import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
@@ -73,14 +75,19 @@ public class GlitchItem extends Item {
             return true;
         }
         if (--g.ticks > 0) {
-            // Моб дёргается и мигает
+            // Клинок: моб "лагает" и прыгает между несколькими точками
             var random = world.getRandom();
-            mob.requestTeleport(g.pos.x + (random.nextDouble() - 0.5) * 0.8,
-                    g.pos.y + random.nextDouble() * 0.4,
-                    g.pos.z + (random.nextDouble() - 0.5) * 0.8);
-            mob.setInvisible(random.nextInt(3) == 0);
-            world.spawnParticles(ParticleTypes.REVERSE_PORTAL, mob.getX(), mob.getBodyY(0.5), mob.getZ(),
-                    12, 0.4, 0.5, 0.4, 0.05);
+            var scale = mob.getAttributeInstance(EntityAttributes.GENERIC_SCALE);
+            if (scale != null && scale.getModifier(MonoxideItem.BLADE) == null) {
+                scale.addTemporaryModifier(new EntityAttributeModifier(MonoxideItem.BLADE, 0.001,
+                        EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            }
+            if (g.ticks % 3 == 0) {
+                mob.requestTeleport(g.pos.x + (random.nextInt(3) - 1) * 1.2, g.pos.y,
+                        g.pos.z + (random.nextInt(3) - 1) * 1.2);
+                world.spawnParticles(ParticleTypes.FLASH, mob.getX(), mob.getBodyY(0.5), mob.getZ(), 1, 0, 0, 0, 0);
+            }
+            world.spawnParticles(ParticleTypes.CRIT, g.pos.x, g.pos.y + 1, g.pos.z, 8, 1.0, 0.6, 1.0, 0.1);
             return false;
         }
         mob.setInvisible(false);
