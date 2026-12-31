@@ -22,5 +22,7 @@
   "item.redstick.phone": "Нокия 3310",
   "item.redstick.phone.hint": "Ломает всё. Неубиваемая.",
   "item.redstick.infinite_totem": "Бесконечный тотем",
-  "item.redstick.infinite_totem.hint": "Спасает от смерти и не тратится"
+  "item.redstick.infinite_totem.hint": "Спасает от смерти и не тратится",
+  "item.redstick.pistol": "Пистолет",
+  "item.redstick.pistol.hint": "ПКМ — выстрел. Патроны бесконечные"
 }

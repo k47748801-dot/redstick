@@ -22,5 +22,7 @@
   "item.redstick.phone": "Nokia 3310",
   "item.redstick.phone.hint": "Breaks anything. Unbreakable.",
   "item.redstick.infinite_totem": "Infinite Totem",
-  "item.redstick.infinite_totem.hint": "Saves you and is never used up"
+  "item.redstick.infinite_totem.hint": "Saves you and is never used up",
+  "item.redstick.pistol": "Pistol",
+  "item.redstick.pistol.hint": "Right click to shoot. Infinite ammo"
 }

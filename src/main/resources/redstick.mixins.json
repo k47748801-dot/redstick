@@ -10,7 +10,8 @@
   "client": [
     "LivingEntityRendererMixin",
     "PlayerEntityModelMixin",
-    "KeyboardInputMixin"
+    "KeyboardInputMixin",
+    "HeldItemRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -27,6 +27,21 @@ public abstract class PlayerEntityModelMixin<T extends LivingEntity> extends Bip
     @Inject(method = "setAngles(Lnet/minecraft/entity/LivingEntity;FFFFF)V", at = @At("TAIL"))
     private void redstick$flail(T entity, float a, float b, float age, float c, float d, CallbackInfo ci) {
         if (!(entity instanceof Ragdoll r) || r.redstick$getRagdoll() <= 0) {
+            // Пистолет держим двумя руками
+            if (entity.getMainHandStack().isOf(com.example.redstick.RedStickMod.PISTOL)) {
+                boolean right = entity.getMainArm() == net.minecraft.util.Arm.RIGHT;
+                float side = right ? 1.0F : -1.0F;
+                ModelPart main = right ? rightArm : leftArm;
+                ModelPart support = right ? leftArm : rightArm;
+                main.pitch = head.pitch - MathHelper.HALF_PI;
+                main.yaw = head.yaw - side * 0.1F;
+                main.roll = 0;
+                support.pitch = head.pitch - MathHelper.HALF_PI + 0.1F;
+                support.yaw = head.yaw + side * 0.55F;
+                support.roll = 0;
+                rightSleeve.copyTransform(rightArm);
+                leftSleeve.copyTransform(leftArm);
+            }
             return;
         }
         float s = MathHelper.sin(age * 2.1F);

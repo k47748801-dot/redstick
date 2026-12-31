@@ -76,8 +76,16 @@ public class RedStickMod implements ModInitializer {
             Identifier.of(MOD_ID, "infinite_totem"),
             new InfiniteTotemItem(new Item.Settings().maxCount(1).fireproof()));
 
+    public static final Item PISTOL = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "pistol"),
+            new PistolItem(new Item.Settings().maxCount(1)));
+
     @Override
     public void onInitialize() {
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
+                .register(entries -> entries.add(PISTOL));
+
         InfiniteTotemItem.register(INFINITE_TOTEM);
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
                 .register(entries -> entries.add(INFINITE_TOTEM));
