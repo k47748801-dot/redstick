@@ -29,6 +29,8 @@ import java.util.List;
 
 public class RedStickMod implements ModInitializer {
     public static final String MOD_ID = "redstick";
+    /** Метка крипера, которому запрещено взрываться. */
+    public static final String DEFUSED = "redstick_defused";
 
     public static final Item RED_STICK = Registry.register(
             Registries.ITEM,

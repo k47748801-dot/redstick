@@ -52,6 +52,7 @@ public class GlitchItem extends Item {
                     RedStickMod.GLITCH, SoundCategory.PLAYERS, 1.0F, 1.0F);
             if (target instanceof MobEntity mob && mob.isAlive() && attacker instanceof PlayerEntity player
                     && ACTIVE.stream().noneMatch(g -> g.mob == mob)) {
+                mob.addCommandTag(RedStickMod.DEFUSED);
                 ACTIVE.add(new Glitch(mob, player));
                 mob.setAiDisabled(true);
             }

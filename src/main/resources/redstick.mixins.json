@@ -5,7 +5,8 @@
   "mixins": [
     "PlayerEntityMixin",
     "ItemEntityMixin",
-    "CactusBlockMixin"
+    "CactusBlockMixin",
+    "CreeperEntityMixin"
   ],
   "client": [
     "LivingEntityRendererMixin",

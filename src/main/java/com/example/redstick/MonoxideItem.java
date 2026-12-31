@@ -60,6 +60,7 @@ public class MonoxideItem extends Item {
                 return ActionResult.PASS;
             }
             if (world instanceof ServerWorld server && ACTIVE.stream().noneMatch(v -> v.mob == mob)) {
+                mob.addCommandTag(RedStickMod.DEFUSED);
                 ACTIVE.add(new Victim(mob, player));
                 mob.setAiDisabled(true);
                 server.playSound(null, mob.getX(), mob.getY(), mob.getZ(),
