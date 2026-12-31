@@ -1,6 +1,8 @@
 package com.example.redstick;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.minecraft.client.render.RenderLayer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
@@ -13,6 +15,8 @@ public class RedStickClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        BlockRenderLayerMap.INSTANCE.putBlock(RedStickMod.NIGHT_LIGHT, RenderLayer.getTranslucent());
+
         EntityRendererRegistry.register(RedStickMod.BOOMERANG_ENTITY, BoomerangRenderer::new);
 
         // Кнопка "/" с киркой-бумерангом в руке бросает её (чат не открывается)

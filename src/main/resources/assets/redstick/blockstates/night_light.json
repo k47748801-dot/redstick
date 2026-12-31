@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "redstick:block/night_light"
+    },
+    "lit=true": {
+      "model": "redstick:block/night_light_on"
+    }
+  }
+}

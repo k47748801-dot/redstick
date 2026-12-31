@@ -30,5 +30,6 @@
   "entity.redstick.boomerang": "Boomerang",
   "item.redstick.glitch_blade": "Glitch Blade",
   "item.redstick.glitch_blade.hint": "Hit a mob to glitch it away",
-  "subtitles.redstick.glitch": "Glitch"
+  "subtitles.redstick.glitch": "Glitch",
+  "block.redstick.night_light": "Galaxy Night Light"
 }

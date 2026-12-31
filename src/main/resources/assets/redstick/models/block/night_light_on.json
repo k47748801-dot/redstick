@@ -1,0 +1,10 @@
+{
+  "parent": "redstick:block/night_light",
+  "textures": {
+    "wood": "redstick:block/night_light_wood_on",
+    "glass": "redstick:block/night_light_glass_on",
+    "cap": "redstick:block/night_light_cap_on",
+    "galaxy": "redstick:block/night_light_galaxy_on",
+    "particle": "redstick:block/night_light_wood_on"
+  }
+}

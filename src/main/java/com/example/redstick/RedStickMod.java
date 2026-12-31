@@ -109,8 +109,20 @@ public class RedStickMod implements ModInitializer {
             Identifier.of(MOD_ID, "glitch_blade"),
             new GlitchItem(new Item.Settings().maxCount(1)));
 
+    public static final Block NIGHT_LIGHT = Registry.register(
+            Registries.BLOCK,
+            Identifier.of(MOD_ID, "night_light"),
+            new NightLightBlock(AbstractBlock.Settings.create().strength(0.5F).nonOpaque()
+                    .luminance(state -> state.get(NightLightBlock.LIT) ? 14 : 0)));
+
     @Override
     public void onInitialize() {
+        Item nightLightItem = Registry.register(Registries.ITEM,
+                Identifier.of(MOD_ID, "night_light"),
+                new BlockItem(NIGHT_LIGHT, new Item.Settings()));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL)
+                .register(entries -> entries.add(nightLightItem));
+
         GlitchItem.register();
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
                 .register(entries -> entries.add(GLITCH_BLADE));
