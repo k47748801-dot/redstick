@@ -35,5 +35,8 @@
   "item.redstick.monoxide": "monoxide.exe",
   "item.redstick.monoxide.hint": "Right click a mob to corrupt it",
   "subtitles.redstick.monoxide": "Distortion",
-  "item.redstick.memoxide": "Memoxide"
+  "item.redstick.memoxide": "Memoxide",
+  "item.redstick.bouncy_arrow": "Bouncy Arrow",
+  "item.redstick.bouncy_arrow.hint": "Bounces forever. Sneak into it to pick up",
+  "entity.redstick.bouncy_arrow": "Bouncy Arrow"
 }

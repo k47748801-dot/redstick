@@ -24,12 +24,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: redstick-mod
-          path: build/libs/redstick-1.20.0.jar
+          path: build/libs/redstick-1.21.0.jar
       - name: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd build/libs
-          zip my-mod.zip redstick-1.20.0.jar
-          gh release create v1.20.0 redstick-1.20.0.jar my-mod.zip --target "$GITHUB_SHA" --title "Mod 1.20.0" --notes "Minecraft 1.21.1 Fabric" \
-            || gh release upload v1.20.0 redstick-1.20.0.jar my-mod.zip --clobber
+          zip my-mod.zip redstick-1.21.0.jar
+          gh release create v1.21.0 redstick-1.21.0.jar my-mod.zip --target "$GITHUB_SHA" --title "Mod 1.21.0" --notes "Minecraft 1.21.1 Fabric" \
+            || gh release upload v1.21.0 redstick-1.21.0.jar my-mod.zip --clobber

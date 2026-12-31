@@ -15,6 +15,8 @@ public class RedStickClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        EntityRendererRegistry.register(RedStickMod.BOUNCY_ARROW_ENTITY, BouncyArrowRenderer::new);
+
         BlockRenderLayerMap.INSTANCE.putBlock(RedStickMod.NIGHT_LIGHT, RenderLayer.getTranslucent());
 
         EntityRendererRegistry.register(RedStickMod.BOOMERANG_ENTITY, BoomerangRenderer::new);

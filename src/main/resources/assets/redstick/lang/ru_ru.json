@@ -35,5 +35,8 @@
   "item.redstick.monoxide": "monoxide.exe",
   "item.redstick.monoxide.hint": "ПКМ по мобу: исказить и стереть",
   "subtitles.redstick.monoxide": "Искажение",
-  "item.redstick.memoxide": "Memoxide"
+  "item.redstick.memoxide": "Memoxide",
+  "item.redstick.bouncy_arrow": "Прыгающая стрела",
+  "item.redstick.bouncy_arrow.hint": "Скачет бесконечно. Присядь и коснись, чтобы забрать",
+  "entity.redstick.bouncy_arrow": "Прыгающая стрела"
 }

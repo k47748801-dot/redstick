@@ -137,8 +137,22 @@ public class RedStickMod implements ModInitializer {
             Identifier.of(MOD_ID, "memoxide"),
             new MonoxideItem(new Item.Settings().maxCount(1)));
 
+    public static final Item BOUNCY_ARROW = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "bouncy_arrow"),
+            new BouncyArrowItem(new Item.Settings()));
+
+    public static final EntityType<BouncyArrowEntity> BOUNCY_ARROW_ENTITY = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(MOD_ID, "bouncy_arrow"),
+            EntityType.Builder.<BouncyArrowEntity>create(BouncyArrowEntity::new, SpawnGroup.MISC)
+                    .dimensions(0.5F, 0.5F).maxTrackingRange(6).trackingTickInterval(2).build("bouncy_arrow"));
+
     @Override
     public void onInitialize() {
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
+                .register(entries -> entries.add(BOUNCY_ARROW));
+
         MonoxideItem.init();
         MonoxideItem.register(MONOXIDE, MONOXIDE_SOUND, 60, MonoxideItem.DISTORT);
         MonoxideItem.register(MEMOXIDE, MEMOXIDE_SOUND, 88, MonoxideItem.MEMO);
