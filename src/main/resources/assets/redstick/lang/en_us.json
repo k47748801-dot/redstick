@@ -31,5 +31,8 @@
   "item.redstick.glitch_blade": "Glitch Blade",
   "item.redstick.glitch_blade.hint": "Hit a mob to glitch it away",
   "subtitles.redstick.glitch": "Glitch",
-  "block.redstick.night_light": "Galaxy Night Light"
+  "block.redstick.night_light": "Galaxy Night Light",
+  "item.redstick.monoxide": "monoxide.exe",
+  "item.redstick.monoxide.hint": "Right click a mob to corrupt it",
+  "subtitles.redstick.monoxide": "Distortion"
 }

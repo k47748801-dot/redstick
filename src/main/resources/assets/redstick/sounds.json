@@ -10,5 +10,11 @@
       "redstick:glitch"
     ],
     "subtitle": "subtitles.redstick.glitch"
+  },
+  "monoxide": {
+    "sounds": [
+      "redstick:monoxide"
+    ],
+    "subtitle": "subtitles.redstick.monoxide"
   }
 }

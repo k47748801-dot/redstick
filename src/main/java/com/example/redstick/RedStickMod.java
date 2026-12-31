@@ -115,8 +115,22 @@ public class RedStickMod implements ModInitializer {
             new NightLightBlock(AbstractBlock.Settings.create().strength(0.5F).nonOpaque()
                     .luminance(state -> state.get(NightLightBlock.LIT) ? 14 : 0)));
 
+    public static final SoundEvent MONOXIDE_SOUND = Registry.register(
+            Registries.SOUND_EVENT,
+            Identifier.of(MOD_ID, "monoxide"),
+            SoundEvent.of(Identifier.of(MOD_ID, "monoxide")));
+
+    public static final Item MONOXIDE = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "monoxide"),
+            new MonoxideItem(new Item.Settings().maxCount(1)));
+
     @Override
     public void onInitialize() {
+        MonoxideItem.register(MONOXIDE);
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
+                .register(entries -> entries.add(MONOXIDE));
+
         Item nightLightItem = Registry.register(Registries.ITEM,
                 Identifier.of(MOD_ID, "night_light"),
                 new BlockItem(NIGHT_LIGHT, new Item.Settings()));

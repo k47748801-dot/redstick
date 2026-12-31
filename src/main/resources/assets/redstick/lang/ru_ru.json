@@ -31,5 +31,8 @@
   "item.redstick.glitch_blade": "Глюк-клинок",
   "item.redstick.glitch_blade.hint": "Ударь моба: он заглючит и исчезнет",
   "subtitles.redstick.glitch": "Глюк",
-  "block.redstick.night_light": "Ночной светильник"
+  "block.redstick.night_light": "Ночной светильник",
+  "item.redstick.monoxide": "monoxide.exe",
+  "item.redstick.monoxide.hint": "ПКМ по мобу: исказить и стереть",
+  "subtitles.redstick.monoxide": "Искажение"
 }
