@@ -70,12 +70,12 @@ public class BoomerangEntity extends Entity implements FlyingItemEntity {
         }
         life++;
         Entity player = owner == null ? null : world.getPlayerByUuid(owner);
-        if (player == null || !player.isAlive() || life > 200) {
+        if (player == null || !player.isAlive() || life > 400) {
             giveUp();
             return;
         }
         Vec3d pos = getPos();
-        if (!returning && life > 14) {
+        if (!returning && life > 36) {
             returning = true;
             hit.clear();
         }
