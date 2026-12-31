@@ -4,5 +4,11 @@
       "redstick:zap"
     ],
     "subtitle": "subtitles.redstick.zap"
+  },
+  "glitch": {
+    "sounds": [
+      "redstick:glitch"
+    ],
+    "subtitle": "subtitles.redstick.glitch"
   }
 }

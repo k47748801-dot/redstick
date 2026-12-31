@@ -27,5 +27,8 @@
   "item.redstick.pistol.hint": "Right click to shoot. Infinite ammo",
   "item.redstick.boomerang": "Boomerang Pickaxe",
   "item.redstick.boomerang.hint": "Press / to throw",
-  "entity.redstick.boomerang": "Boomerang"
+  "entity.redstick.boomerang": "Boomerang",
+  "item.redstick.glitch_blade": "Glitch Blade",
+  "item.redstick.glitch_blade.hint": "Hit a mob to glitch it away",
+  "subtitles.redstick.glitch": "Glitch"
 }

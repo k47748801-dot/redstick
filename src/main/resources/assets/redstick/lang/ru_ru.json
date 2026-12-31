@@ -27,5 +27,8 @@
   "item.redstick.pistol.hint": "ПКМ — выстрел. Патроны бесконечные",
   "item.redstick.boomerang": "Кирка-бумеранг",
   "item.redstick.boomerang.hint": "Кнопка / — бросить",
-  "entity.redstick.boomerang": "Бумеранг"
+  "entity.redstick.boomerang": "Бумеранг",
+  "item.redstick.glitch_blade": "Глюк-клинок",
+  "item.redstick.glitch_blade.hint": "Ударь моба: он заглючит и исчезнет",
+  "subtitles.redstick.glitch": "Глюк"
 }

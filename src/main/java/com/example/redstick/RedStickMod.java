@@ -99,8 +99,22 @@ public class RedStickMod implements ModInitializer {
             EntityType.Builder.<BoomerangEntity>create(BoomerangEntity::new, SpawnGroup.MISC)
                     .dimensions(0.8F, 0.3F).maxTrackingRange(8).trackingTickInterval(1).build("boomerang"));
 
+    public static final SoundEvent GLITCH = Registry.register(
+            Registries.SOUND_EVENT,
+            Identifier.of(MOD_ID, "glitch"),
+            SoundEvent.of(Identifier.of(MOD_ID, "glitch")));
+
+    public static final Item GLITCH_BLADE = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "glitch_blade"),
+            new GlitchItem(new Item.Settings().maxCount(1)));
+
     @Override
     public void onInitialize() {
+        GlitchItem.register();
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
+                .register(entries -> entries.add(GLITCH_BLADE));
+
         PayloadTypeRegistry.playC2S().register(ThrowPayload.ID, ThrowPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(ThrowPayload.ID,
                 (payload, context) -> BoomerangEntity.launch(context.player()));
