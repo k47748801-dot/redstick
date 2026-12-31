@@ -16,5 +16,11 @@
       "redstick:monoxide"
     ],
     "subtitle": "subtitles.redstick.monoxide"
+  },
+  "memoxide": {
+    "sounds": [
+      "redstick:memoxide"
+    ],
+    "subtitle": "subtitles.redstick.monoxide"
   }
 }

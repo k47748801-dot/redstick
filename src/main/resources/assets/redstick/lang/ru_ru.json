@@ -34,5 +34,6 @@
   "block.redstick.night_light": "Ночной светильник",
   "item.redstick.monoxide": "monoxide.exe",
   "item.redstick.monoxide.hint": "ПКМ по мобу: исказить и стереть",
-  "subtitles.redstick.monoxide": "Искажение"
+  "subtitles.redstick.monoxide": "Искажение",
+  "item.redstick.memoxide": "Memoxide"
 }

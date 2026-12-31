@@ -127,9 +127,23 @@ public class RedStickMod implements ModInitializer {
             Identifier.of(MOD_ID, "monoxide"),
             new MonoxideItem(new Item.Settings().maxCount(1)));
 
+    public static final SoundEvent MEMOXIDE_SOUND = Registry.register(
+            Registries.SOUND_EVENT,
+            Identifier.of(MOD_ID, "memoxide"),
+            SoundEvent.of(Identifier.of(MOD_ID, "memoxide")));
+
+    public static final Item MEMOXIDE = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "memoxide"),
+            new MonoxideItem(new Item.Settings().maxCount(1)));
+
     @Override
     public void onInitialize() {
-        MonoxideItem.register(MONOXIDE);
+        MonoxideItem.init();
+        MonoxideItem.register(MONOXIDE, MONOXIDE_SOUND, 60);
+        MonoxideItem.register(MEMOXIDE, MEMOXIDE_SOUND, 88);
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
+                .register(entries -> entries.add(MEMOXIDE));
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
                 .register(entries -> entries.add(MONOXIDE));
 

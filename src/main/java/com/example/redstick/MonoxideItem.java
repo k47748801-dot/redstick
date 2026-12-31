@@ -14,6 +14,7 @@ import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Formatting;
@@ -26,7 +27,6 @@ import java.util.List;
 public class MonoxideItem extends Item {
     /** По этому модификатору клиент понимает, что моба надо искажать. */
     public static final Identifier DISTORT = Identifier.of(RedStickMod.MOD_ID, "distort");
-    private static final int DURATION = 60;
     private static final List<Victim> ACTIVE = new ArrayList<>();
 
     private static final class Victim {
@@ -34,9 +34,12 @@ public class MonoxideItem extends Item {
         final PlayerEntity player;
         final Vec3d pos;
         final boolean hadNoAi;
-        int ticks = DURATION;
+        final int duration;
+        int ticks;
 
-        Victim(MobEntity mob, PlayerEntity player) {
+        Victim(MobEntity mob, PlayerEntity player, int duration) {
+            this.duration = duration;
+            this.ticks = duration;
             this.mob = mob;
             this.player = player;
             this.pos = mob.getPos();
@@ -53,7 +56,13 @@ public class MonoxideItem extends Item {
         tooltip.add(Text.translatable("item.redstick.monoxide.hint").formatted(Formatting.GRAY));
     }
 
-    public static void register(Item monoxide) {
+    /** Один раз: обновляет всех искажаемых мобов. */
+    public static void init() {
+        ServerTickEvents.END_SERVER_TICK.register(server -> ACTIVE.removeIf(MonoxideItem::tick));
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> ACTIVE.clear());
+    }
+
+    public static void register(Item monoxide, SoundEvent sound, int duration) {
         UseEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
             if (player.isSpectator() || !player.getStackInHand(hand).isOf(monoxide)
                     || !(entity instanceof MobEntity mob) || !mob.isAlive()) {
@@ -61,15 +70,13 @@ public class MonoxideItem extends Item {
             }
             if (world instanceof ServerWorld server && ACTIVE.stream().noneMatch(v -> v.mob == mob)) {
                 mob.addCommandTag(RedStickMod.DEFUSED);
-                ACTIVE.add(new Victim(mob, player));
+                ACTIVE.add(new Victim(mob, player, duration));
                 mob.setAiDisabled(true);
                 server.playSound(null, mob.getX(), mob.getY(), mob.getZ(),
-                        RedStickMod.MONOXIDE_SOUND, SoundCategory.PLAYERS, 1.0F, 1.0F);
+                        sound, SoundCategory.PLAYERS, 1.0F, 1.0F);
             }
             return ActionResult.success(world.isClient);
         });
-        ServerTickEvents.END_SERVER_TICK.register(server -> ACTIVE.removeIf(MonoxideItem::tick));
-        ServerLifecycleEvents.SERVER_STOPPING.register(server -> ACTIVE.clear());
     }
 
     private static boolean tick(Victim v) {
@@ -84,7 +91,7 @@ public class MonoxideItem extends Item {
         var random = world.getRandom();
         if (--v.ticks > 0) {
             // Искажение усиливается к концу
-            double power = 1.0 - (double) v.ticks / DURATION;
+            double power = 1.0 - (double) v.ticks / v.duration;
             if (scale != null) {
                 scale.addTemporaryModifier(new EntityAttributeModifier(DISTORT,
                         (random.nextDouble() - 0.4) * (0.6 + power * 2),

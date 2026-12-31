@@ -34,5 +34,6 @@
   "block.redstick.night_light": "Galaxy Night Light",
   "item.redstick.monoxide": "monoxide.exe",
   "item.redstick.monoxide.hint": "Right click a mob to corrupt it",
-  "subtitles.redstick.monoxide": "Distortion"
+  "subtitles.redstick.monoxide": "Distortion",
+  "item.redstick.memoxide": "Memoxide"
 }
