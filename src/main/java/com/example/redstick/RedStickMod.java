@@ -66,8 +66,17 @@ public class RedStickMod implements ModInitializer {
             Identifier.of(MOD_ID, "box"),
             new BoxItem(new Item.Settings().maxCount(1)));
 
+    public static final Item PHONE = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "phone"),
+            new PhoneItem(new Item.Settings().maxCount(1).fireproof()));
+
     @Override
     public void onInitialize() {
+        PhoneItem.register(PHONE);
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS)
+                .register(entries -> entries.add(PHONE));
+
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL)
                 .register(entries -> entries.add(BOX));
 

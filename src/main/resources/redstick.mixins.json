@@ -3,7 +3,9 @@
   "package": "com.example.redstick.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "PlayerEntityMixin"
+    "PlayerEntityMixin",
+    "ItemEntityMixin",
+    "CactusBlockMixin"
   ],
   "client": [
     "LivingEntityRendererMixin",

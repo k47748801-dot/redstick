@@ -18,5 +18,7 @@
   "item.redstick.box.hint": "Shift + right click to open",
   "redstick.box.prev": "Back",
   "redstick.box.next": "Next",
-  "redstick.box.page": "Page %s of %s"
+  "redstick.box.page": "Page %s of %s",
+  "item.redstick.phone": "Nokia 3310",
+  "item.redstick.phone.hint": "Breaks anything. Unbreakable."
 }

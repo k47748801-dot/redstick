@@ -18,5 +18,7 @@
   "item.redstick.box.hint": "Shift + ПКМ — открыть",
   "redstick.box.prev": "Назад",
   "redstick.box.next": "Дальше",
-  "redstick.box.page": "Страница %s из %s"
+  "redstick.box.page": "Страница %s из %s",
+  "item.redstick.phone": "Нокия 3310",
+  "item.redstick.phone.hint": "Ломает всё. Неубиваемая."
 }
