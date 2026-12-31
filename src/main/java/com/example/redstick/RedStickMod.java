@@ -71,8 +71,17 @@ public class RedStickMod implements ModInitializer {
             Identifier.of(MOD_ID, "phone"),
             new PhoneItem(new Item.Settings().maxCount(1).fireproof()));
 
+    public static final Item INFINITE_TOTEM = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "infinite_totem"),
+            new InfiniteTotemItem(new Item.Settings().maxCount(1).fireproof()));
+
     @Override
     public void onInitialize() {
+        InfiniteTotemItem.register(INFINITE_TOTEM);
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
+                .register(entries -> entries.add(INFINITE_TOTEM));
+
         PhoneItem.register(PHONE);
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS)
                 .register(entries -> entries.add(PHONE));

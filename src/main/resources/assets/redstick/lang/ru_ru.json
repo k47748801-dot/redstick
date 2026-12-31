@@ -20,5 +20,7 @@
   "redstick.box.next": "Дальше",
   "redstick.box.page": "Страница %s из %s",
   "item.redstick.phone": "Нокия 3310",
-  "item.redstick.phone.hint": "Ломает всё. Неубиваемая."
+  "item.redstick.phone.hint": "Ломает всё. Неубиваемая.",
+  "item.redstick.infinite_totem": "Бесконечный тотем",
+  "item.redstick.infinite_totem.hint": "Спасает от смерти и не тратится"
 }

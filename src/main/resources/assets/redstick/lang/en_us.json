@@ -20,5 +20,7 @@
   "redstick.box.next": "Next",
   "redstick.box.page": "Page %s of %s",
   "item.redstick.phone": "Nokia 3310",
-  "item.redstick.phone.hint": "Breaks anything. Unbreakable."
+  "item.redstick.phone.hint": "Breaks anything. Unbreakable.",
+  "item.redstick.infinite_totem": "Infinite Totem",
+  "item.redstick.infinite_totem.hint": "Saves you and is never used up"
 }
