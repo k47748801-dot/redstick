@@ -148,8 +148,22 @@ public class RedStickMod implements ModInitializer {
             EntityType.Builder.<BouncyArrowEntity>create(BouncyArrowEntity::new, SpawnGroup.MISC)
                     .dimensions(0.5F, 0.5F).maxTrackingRange(6).trackingTickInterval(2).build("bouncy_arrow"));
 
+    public static final Block HAMMOCK = Registry.register(
+            Registries.BLOCK,
+            Identifier.of(MOD_ID, "hammock"),
+            new HammockBlock(AbstractBlock.Settings.create().strength(0.4F).nonOpaque()));
+
+    public static final Item HAMMOCK_ITEM = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "hammock"),
+            new HammockItem(new Item.Settings()));
+
     @Override
     public void onInitialize() {
+        Hammocks.register();
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL)
+                .register(entries -> entries.add(HAMMOCK_ITEM));
+
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
                 .register(entries -> entries.add(BOUNCY_ARROW));
 

@@ -6,4 +6,7 @@ public interface Ragdoll {
     void redstick$setRagdoll(int ticks);
     boolean redstick$isSooty();
     void redstick$setSooty(boolean sooty);
+    /** Поворот лежащего в гамаке или -1. */
+    int redstick$getLie();
+    void redstick$setLie(int yaw);
 }

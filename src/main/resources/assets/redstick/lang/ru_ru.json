@@ -38,5 +38,13 @@
   "item.redstick.memoxide": "Memoxide",
   "item.redstick.bouncy_arrow": "Прыгающая стрела",
   "item.redstick.bouncy_arrow.hint": "Скачет бесконечно. Присядь и коснись, чтобы забрать",
-  "entity.redstick.bouncy_arrow": "Прыгающая стрела"
+  "entity.redstick.bouncy_arrow": "Прыгающая стрела",
+  "item.redstick.hammock": "Гамак",
+  "block.redstick.hammock": "Гамак",
+  "item.redstick.hammock.hint": "ПКМ по двум опорам напротив друг друга",
+  "redstick.hammock.first": "Теперь нажми на вторую опору",
+  "redstick.hammock.side": "Нажми на боковую сторону блока",
+  "redstick.hammock.line": "Опоры должны стоять ровно напротив, на одной высоте, и между ними 2-12 блоков",
+  "redstick.hammock.busy": "Между опорами что-то мешает",
+  "redstick.hammock.day": "Спать можно только ночью. Shift + ПКМ — просто лечь"
 }

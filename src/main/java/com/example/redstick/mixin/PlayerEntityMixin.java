@@ -27,6 +27,22 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Ragdoll 
     private static final TrackedData<Boolean> REDSTICK_SOOTY =
             DataTracker.registerData(PlayerEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 
+    @Unique
+    private static final TrackedData<Integer> REDSTICK_LIE =
+            DataTracker.registerData(PlayerEntity.class, TrackedDataHandlerRegistry.INTEGER);
+    @Unique
+    private net.minecraft.util.math.Vec3d redstick$lieSpot;
+    @Unique
+    private boolean redstick$sneakReleased;
+
+    public int redstick$getLie() { return dataTracker.get(REDSTICK_LIE); }
+
+    public void redstick$setLie(int yaw) {
+        dataTracker.set(REDSTICK_LIE, yaw);
+        redstick$lieSpot = null;
+        redstick$sneakReleased = false;
+    }
+
     protected PlayerEntityMixin(EntityType<? extends LivingEntity> type, World world) {
         super(type, world);
     }
@@ -40,6 +56,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Ragdoll 
     private void redstick$init(DataTracker.Builder builder, CallbackInfo ci) {
         builder.add(REDSTICK_RAGDOLL, 0);
         builder.add(REDSTICK_SOOTY, false);
+        builder.add(REDSTICK_LIE, -1);
     }
 
     // Пока раггдол, персонаж лежит
@@ -48,6 +65,9 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Ragdoll 
         if (redstick$getRagdoll() > 0) {
             setPose(EntityPose.SWIMMING);
             ci.cancel();
+        } else if (redstick$getLie() >= 0) {
+            setPose(EntityPose.SLEEPING);
+            ci.cancel();
         }
     }
 
@@ -55,6 +75,21 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Ragdoll 
     private void redstick$tick(CallbackInfo ci) {
         if (!(getWorld() instanceof ServerWorld world)) {
             return;
+        }
+        // Встаём: отошёл в сторону, снова нажал Shift или гамак пропал
+        if (redstick$getLie() >= 0) {
+            if (!isSneaking()) {
+                redstick$sneakReleased = true;
+            }
+            if (redstick$lieSpot == null && age % 5 == 0) {
+                redstick$lieSpot = getPos();
+            }
+            boolean moved = redstick$lieSpot != null
+                    && (getX() - redstick$lieSpot.x) * (getX() - redstick$lieSpot.x)
+                    + (getZ() - redstick$lieSpot.z) * (getZ() - redstick$lieSpot.z) > 0.16;
+            if (moved || (isSneaking() && redstick$sneakReleased) || isSleeping()) {
+                redstick$setLie(-1);
+            }
         }
         int ticks = redstick$getRagdoll();
         if (ticks > 0) {

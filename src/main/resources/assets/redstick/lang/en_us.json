@@ -38,5 +38,13 @@
   "item.redstick.memoxide": "Memoxide",
   "item.redstick.bouncy_arrow": "Bouncy Arrow",
   "item.redstick.bouncy_arrow.hint": "Bounces forever. Sneak into it to pick up",
-  "entity.redstick.bouncy_arrow": "Bouncy Arrow"
+  "entity.redstick.bouncy_arrow": "Bouncy Arrow",
+  "item.redstick.hammock": "Hammock",
+  "block.redstick.hammock": "Hammock",
+  "item.redstick.hammock.hint": "Right click two facing supports",
+  "redstick.hammock.first": "Now click the second support",
+  "redstick.hammock.side": "Click the side of a block",
+  "redstick.hammock.line": "Supports must be in line, same height, 2-12 blocks apart",
+  "redstick.hammock.busy": "Something is in the way",
+  "redstick.hammock.day": "You can only sleep at night. Shift + right click to lie down"
 }

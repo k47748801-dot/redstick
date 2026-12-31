@@ -26,6 +26,12 @@ public class LivingEntityRendererMixin {
 
         // monoxide.exe: модель растягивается и сплющивается
         var scale = entity.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_SCALE);
+        // Лежащий в гамаке повёрнут вдоль него
+        if (entity instanceof Ragdoll r && entity instanceof net.minecraft.entity.player.PlayerEntity
+                && r.redstick$getLie() >= 0) {
+            entity.bodyYaw = entity.prevBodyYaw = r.redstick$getLie();
+            entity.headYaw = entity.prevHeadYaw = r.redstick$getLie();
+        }
         redstick$style = 0;
         if (scale != null) {
             if (scale.getModifier(com.example.redstick.MonoxideItem.DISTORT) != null) redstick$style = 1;
