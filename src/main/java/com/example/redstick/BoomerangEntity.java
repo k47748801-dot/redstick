@@ -13,9 +13,12 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.hit.HitResult;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.RaycastContext;
 import net.minecraft.world.World;
 
 import java.util.HashSet;
@@ -72,13 +75,9 @@ public class BoomerangEntity extends Entity implements FlyingItemEntity {
             return;
         }
         Vec3d pos = getPos();
-        if (!returning) {
-            HitResult wall = world.raycast(new RaycastContext(pos, pos.add(getVelocity()),
-                    RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, this));
-            if (life > 14 || wall.getType() != HitResult.Type.MISS) {
-                returning = true;
-                hit.clear();
-            }
+        if (!returning && life > 14) {
+            returning = true;
+            hit.clear();
         }
         if (returning) {
             Vec3d back = player.getEyePos().add(0, -0.3, 0).subtract(pos);
@@ -88,12 +87,34 @@ public class BoomerangEntity extends Entity implements FlyingItemEntity {
             }
             setVelocity(back.normalize().multiply(1.2));
         }
+        Box path = getBoundingBox().stretch(getVelocity()).expand(0.1);
+        cutBlocks(world, (ServerPlayerEntity) player, path);
         setPosition(pos.add(getVelocity()));
         for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class, getBoundingBox().expand(0.4),
                 e -> e != player && e.isAlive())) {
             if (hit.add(target.getId())) {
                 target.damage(world.getDamageSources().playerAttack((ServerPlayerEntity) player), 7.0F);
             }
+        }
+    }
+
+    // Срубает блоки на пути. Бедрок, обсидиан и сундуки не трогает
+    private void cutBlocks(ServerWorld world, ServerPlayerEntity player, Box area) {
+        if (!player.canModifyBlocks()) {
+            return;
+        }
+        for (BlockPos p : BlockPos.iterate(
+                MathHelper.floor(area.minX), MathHelper.floor(area.minY), MathHelper.floor(area.minZ),
+                MathHelper.floor(area.maxX), MathHelper.floor(area.maxY), MathHelper.floor(area.maxZ))) {
+            BlockPos pos = p.toImmutable();
+            BlockState state = world.getBlockState(pos);
+            float hardness = state.getHardness(world, pos);
+            if (state.isAir() || hardness < 0 || hardness >= 50 || state.hasBlockEntity()
+                    || !state.getFluidState().isEmpty() || !world.canPlayerModifyAt(player, pos)) {
+                continue;
+            }
+            world.breakBlock(pos, false, player);
+            Block.dropStacks(state, world, pos, null, player, getStack());
         }
     }
 
