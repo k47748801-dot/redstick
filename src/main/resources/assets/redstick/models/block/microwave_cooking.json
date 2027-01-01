@@ -1,0 +1,11 @@
+{
+  "parent": "redstick:block/microwave",
+  "textures": {
+    "body": "redstick:block/microwave_body",
+    "inside": "redstick:block/microwave_inside",
+    "metal": "redstick:block/microwave_metal",
+    "door": "redstick:block/microwave_door_on",
+    "panel": "redstick:block/microwave_panel_on",
+    "particle": "redstick:block/microwave_body"
+  }
+}

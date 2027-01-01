@@ -50,6 +50,7 @@
   "item.redstick.sulfoxide": "sulfoxide",
   "block.redstick.air_fryer": "Air Fryer",
   "redstick.air_fryer.food": "Only food goes in here",
-  "redstick.air_fryer.wait": "Cooking... %s s left",
-  "redstick.air_fryer.put": "Right click again to close"
+  "redstick.air_fryer.wait": "Cooking... %s left. Sneak + right click to cancel",
+  "redstick.air_fryer.put": "Right click again to close",
+  "block.redstick.microwave": "Microwave"
 }

@@ -19,13 +19,19 @@ public class AirFryerRenderer implements BlockEntityRenderer<AirFryerBlockEntity
     public void render(AirFryerBlockEntity fryer, float tickDelta, MatrixStack matrices,
                        VertexConsumerProvider consumers, int light, int overlay) {
         if (fryer.getWorld() == null || fryer.getFood().isEmpty()
-                || !fryer.getCachedState().isOf(RedStickMod.AIR_FRYER)
+                || !(fryer.getCachedState().getBlock() instanceof AirFryerBlock)
                 || !fryer.getCachedState().get(AirFryerBlock.OPEN)) {
             return;
         }
         Direction facing = fryer.getCachedState().get(AirFryerBlock.FACING);
         matrices.push();
-        matrices.translate(0.5F + facing.getOffsetX() * 0.6F, 0.16F, 0.5F + facing.getOffsetZ() * 0.6F);
+        if (fryer.isMicrowave()) {
+            // На тарелке внутри, чуть в сторону дверцы
+            Direction door = facing.rotateYClockwise();
+            matrices.translate(0.5F + door.getOffsetX() * 0.09F, 0.11F, 0.5F + door.getOffsetZ() * 0.09F);
+        } else {
+            matrices.translate(0.5F + facing.getOffsetX() * 0.6F, 0.16F, 0.5F + facing.getOffsetZ() * 0.6F);
+        }
         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(90));
         matrices.scale(0.5F, 0.5F, 0.5F);
         MinecraftClient.getInstance().getItemRenderer().renderItem(fryer.getFood(), ModelTransformationMode.FIXED,

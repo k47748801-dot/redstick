@@ -174,13 +174,24 @@ public class RedStickMod implements ModInitializer {
             new AirFryerBlock(AbstractBlock.Settings.create().strength(1.0F).nonOpaque()
                     .luminance(state -> state.get(AirFryerBlock.LIT) ? 7 : 0)));
 
+    public static final Block MICROWAVE = Registry.register(
+            Registries.BLOCK,
+            Identifier.of(MOD_ID, "microwave"),
+            new AirFryerBlock(AbstractBlock.Settings.create().strength(1.0F).nonOpaque()
+                    .luminance(state -> state.get(AirFryerBlock.LIT) ? 7 : 0)));
+
     public static final net.minecraft.block.entity.BlockEntityType<AirFryerBlockEntity> AIR_FRYER_ENTITY =
             Registry.register(Registries.BLOCK_ENTITY_TYPE, Identifier.of(MOD_ID, "air_fryer"),
                     net.minecraft.block.entity.BlockEntityType.Builder
-                            .create(AirFryerBlockEntity::new, AIR_FRYER).build(null));
+                            .create(AirFryerBlockEntity::new, AIR_FRYER, MICROWAVE).build(null));
 
     @Override
     public void onInitialize() {
+        Item microwaveItem = Registry.register(Registries.ITEM,
+                Identifier.of(MOD_ID, "microwave"),
+                new BlockItem(MICROWAVE, new Item.Settings()));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL)
+                .register(entries -> entries.add(microwaveItem));
         Item airFryerItem = Registry.register(Registries.ITEM,
                 Identifier.of(MOD_ID, "air_fryer"),
                 new BlockItem(AIR_FRYER, new Item.Settings()));

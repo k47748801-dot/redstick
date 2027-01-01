@@ -23,7 +23,8 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 
 public class AirFryerBlockEntity extends BlockEntity {
-    private static final int COOK_TIME = 140; // 7 секунд
+    private static final int FRYER_TIME = 140;        // 7 секунд
+    private static final int MICROWAVE_TIME = 12000;  // 10 минут
 
     private ItemStack food = ItemStack.EMPTY;
     private int time;
@@ -49,7 +50,17 @@ public class AirFryerBlockEntity extends BlockEntity {
     public void use(PlayerEntity player) {
         BlockState state = getCachedState();
         if (time > 0) {
-            player.sendMessage(Text.translatable("redstick.air_fryer.wait", (time + 19) / 20), true);
+            if (player.isSneaking()) {
+                // Отмена: еда остаётся сырой
+                time = 0;
+                ready = false;
+                world.setBlockState(pos, state.with(AirFryerBlock.OPEN, true).with(AirFryerBlock.LIT, false), Block.NOTIFY_ALL);
+                changed();
+            } else {
+                int seconds = (time + 19) / 20;
+                String left = String.format("%d:%02d", seconds / 60, seconds % 60);
+                player.sendMessage(Text.translatable("redstick.air_fryer.wait", left), true);
+            }
             return;
         }
         if (!state.get(AirFryerBlock.OPEN)) {
@@ -80,7 +91,7 @@ public class AirFryerBlockEntity extends BlockEntity {
             sound(SoundEvents.ENTITY_ITEM_PICKUP);
             changed();
         } else {
-            time = COOK_TIME;
+            time = isMicrowave() ? MICROWAVE_TIME : FRYER_TIME;
             world.setBlockState(pos, state.with(AirFryerBlock.OPEN, false).with(AirFryerBlock.LIT, true), Block.NOTIFY_ALL);
             sound(SoundEvents.BLOCK_IRON_TRAPDOOR_CLOSE);
             changed();
@@ -93,10 +104,10 @@ public class AirFryerBlockEntity extends BlockEntity {
         }
         time--;
         markDirty();
-        if (time % 20 == 0) {
+        if (time % (isMicrowave() ? 60 : 20) == 0) {
             sound(SoundEvents.BLOCK_BLASTFURNACE_FIRE_CRACKLE);
         }
-        if (time % 5 == 0) {
+        if (time % 5 == 0 && !isMicrowave()) {
             server.spawnParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
                     2, 0.15, 0.05, 0.15, 0.01);
         }
@@ -106,12 +117,16 @@ public class AirFryerBlockEntity extends BlockEntity {
                 food = result.copyWithCount(Math.min(result.getMaxCount(), food.getCount() * result.getCount()));
             }
             ready = true;
-            // Корзина выдвигается сама
-            world.setBlockState(pos, getCachedState().with(AirFryerBlock.OPEN, true).with(AirFryerBlock.LIT, false),
+            // Корзина аэрогриля выдвигается сама, дверца микроволновки остаётся закрытой
+            world.setBlockState(pos, getCachedState().with(AirFryerBlock.OPEN, !isMicrowave()).with(AirFryerBlock.LIT, false),
                     Block.NOTIFY_ALL);
             sound(SoundEvents.BLOCK_NOTE_BLOCK_BELL.value());
             changed();
         }
+    }
+
+    public boolean isMicrowave() {
+        return getCachedState().isOf(RedStickMod.MICROWAVE);
     }
 
     private void setOpen(boolean open) {

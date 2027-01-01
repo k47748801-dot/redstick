@@ -50,6 +50,7 @@
   "item.redstick.sulfoxide": "sulfoxide",
   "block.redstick.air_fryer": "Аэрогриль",
   "redstick.air_fryer.food": "Сюда можно класть только еду",
-  "redstick.air_fryer.wait": "Готовится... осталось %s сек.",
-  "redstick.air_fryer.put": "Нажми ПКМ ещё раз, чтобы закрыть"
+  "redstick.air_fryer.wait": "Готовится... осталось %s. Shift + ПКМ — отменить",
+  "redstick.air_fryer.put": "Нажми ПКМ ещё раз, чтобы закрыть",
+  "block.redstick.microwave": "Микроволновка"
 }
