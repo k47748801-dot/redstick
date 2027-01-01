@@ -47,7 +47,7 @@ public final class Switcher {
     }
 
     private static void draw(MinecraftClient client) {
-        Window window = new Window(client);
+        Window window = new Window(client, client.width, client.height);
         int cx = window.getWidth() / 2;
         int cy = window.getHeight() / 2;
 
