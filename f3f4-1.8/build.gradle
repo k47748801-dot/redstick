@@ -21,6 +21,8 @@ tasks.withType(JavaCompile).configureEach {
 loom {
     runs {
         client {
+            // 1.8 требует этот параметр при запуске из среды разработки
+            programArgs "--userProperties", "{}"
             if (System.getenv('SMOKE')) vmArg '-Df3f4.smoke=true'
         }
     }

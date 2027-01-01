@@ -24,7 +24,7 @@ jobs:
           echo "ORG_GRADLE_PROJECT_yarn_build=$YARN" >> "$GITHUB_ENV"
           ORG_GRADLE_PROJECT_yarn_build=$YARN ./gradlew build
       - name: check that the game starts
-        timeout-minutes: 12
+        timeout-minutes: 5
         run: |
           set -o pipefail
           SMOKE=1 xvfb-run -a -s "-screen 0 1280x720x24 +extension RANDR" ./gradlew runClient 2>&1 | tee smoke.log
