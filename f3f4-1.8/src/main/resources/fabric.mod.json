@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "f3f4",
+  "version": "1.0.0",
+  "name": "F3+F4",
+  "description": "Переключение режимов игры на F3+F4",
+  "environment": "client",
+  "mixins": [
+    "f3f4.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "1.8.9"
+  }
+}

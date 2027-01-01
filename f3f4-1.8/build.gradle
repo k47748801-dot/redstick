@@ -1,0 +1,27 @@
+plugins {
+    id "net.fabricmc.fabric-loom-remap" version "${loom_version}"
+    id "legacy-looming" version "${loom_version}"
+}
+
+version = '1.0.0'
+group = 'com.example.f3f4'
+base { archivesName = 'f3f4-1.8.9' }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings(legacy.yarn(project.minecraft_version, project.yarn_build))
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = 8
+}
+
+loom {
+    runs {
+        client {
+            if (System.getenv('SMOKE')) vmArg '-Df3f4.smoke=true'
+        }
+    }
+}

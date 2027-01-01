@@ -1,5 +1,8 @@
 name: build
-on: [push, workflow_dispatch]
+on:
+  workflow_dispatch:
+  push:
+    paths-ignore: ['f3f4-1.8/**', '.github/workflows/f3f4.yml']
 permissions:
   contents: write
 jobs:
