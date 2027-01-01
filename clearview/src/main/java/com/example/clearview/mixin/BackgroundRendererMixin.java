@@ -1,4 +1,4 @@
-package com.example.redstick.mixin;
+package com.example.clearview.mixin;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.block.enums.CameraSubmersionType;
@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(BackgroundRenderer.class)
 public abstract class BackgroundRendererMixin {
     @Inject(method = "applyFog", at = @At("TAIL"))
-    private static void redstick$noFog(Camera camera, BackgroundRenderer.FogType type, float viewDistance,
+    private static void clearview$noFog(Camera camera, BackgroundRenderer.FogType type, float viewDistance,
                                        boolean thickFog, float tickDelta, CallbackInfo ci) {
         // слепоту и тьму не трогаем: это эффекты, а не туман
         if (camera.getFocusedEntity() instanceof LivingEntity living

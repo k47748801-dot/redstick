@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "clearview",
+  "version": "1.0.0",
+  "name": "Без тумана",
+  "description": "Нет тумана, чистая вода и маленький огонь",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.clearview.ClearViewClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  },
+  "mixins": ["clearview.mixins.json"]
+}

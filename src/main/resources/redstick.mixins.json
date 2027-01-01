@@ -13,9 +13,7 @@
     "PlayerEntityModelMixin",
     "KeyboardInputMixin",
     "HeldItemRendererMixin",
-    "SpinMixin",
-    "BackgroundRendererMixin",
-    "InGameOverlayRendererMixin"
+    "SpinMixin"
   ],
   "injectors": {
     "defaultRequire": 1

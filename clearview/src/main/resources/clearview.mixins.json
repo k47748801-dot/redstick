@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.example.clearview.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["BackgroundRendererMixin", "InGameOverlayRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
