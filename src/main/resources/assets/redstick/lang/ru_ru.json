@@ -69,5 +69,22 @@
   "item.redstick.whistle": "Свисток",
   "item.redstick.whistle.hint": "ПКМ — свистнуть",
   "subtitles.redstick.whistle": "Свисток",
-  "subtitles.redstick.scratch": "Чешет затылок"
+  "subtitles.redstick.scratch": "Чешет затылок",
+  "item.redstick.white_cushion": "Белый пуфик",
+  "item.redstick.orange_cushion": "Оранжевый пуфик",
+  "item.redstick.magenta_cushion": "Сиреневый пуфик",
+  "item.redstick.light_blue_cushion": "Голубой пуфик",
+  "item.redstick.yellow_cushion": "Жёлтый пуфик",
+  "item.redstick.lime_cushion": "Лаймовый пуфик",
+  "item.redstick.pink_cushion": "Розовый пуфик",
+  "item.redstick.gray_cushion": "Серый пуфик",
+  "item.redstick.light_gray_cushion": "Светло-серый пуфик",
+  "item.redstick.cyan_cushion": "Бирюзовый пуфик",
+  "item.redstick.purple_cushion": "Фиолетовый пуфик",
+  "item.redstick.blue_cushion": "Синий пуфик",
+  "item.redstick.brown_cushion": "Коричневый пуфик",
+  "item.redstick.green_cushion": "Зелёный пуфик",
+  "item.redstick.red_cushion": "Красный пуфик",
+  "item.redstick.black_cushion": "Чёрный пуфик",
+  "entity.redstick.cushion": "Пуфик"
 }

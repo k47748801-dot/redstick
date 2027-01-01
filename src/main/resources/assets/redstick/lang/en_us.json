@@ -69,5 +69,22 @@
   "item.redstick.whistle": "Whistle",
   "item.redstick.whistle.hint": "Right click to whistle",
   "subtitles.redstick.whistle": "Whistle",
-  "subtitles.redstick.scratch": "Head scratching"
+  "subtitles.redstick.scratch": "Head scratching",
+  "item.redstick.white_cushion": "White Cushion",
+  "item.redstick.orange_cushion": "Orange Cushion",
+  "item.redstick.magenta_cushion": "Magenta Cushion",
+  "item.redstick.light_blue_cushion": "Light Blue Cushion",
+  "item.redstick.yellow_cushion": "Yellow Cushion",
+  "item.redstick.lime_cushion": "Lime Cushion",
+  "item.redstick.pink_cushion": "Pink Cushion",
+  "item.redstick.gray_cushion": "Gray Cushion",
+  "item.redstick.light_gray_cushion": "Light Gray Cushion",
+  "item.redstick.cyan_cushion": "Cyan Cushion",
+  "item.redstick.purple_cushion": "Purple Cushion",
+  "item.redstick.blue_cushion": "Blue Cushion",
+  "item.redstick.brown_cushion": "Brown Cushion",
+  "item.redstick.green_cushion": "Green Cushion",
+  "item.redstick.red_cushion": "Red Cushion",
+  "item.redstick.black_cushion": "Black Cushion",
+  "entity.redstick.cushion": "Cushion"
 }

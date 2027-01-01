@@ -223,6 +223,7 @@ public class RedStickMod implements ModInitializer {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS)
                 .register(entries -> entries.add(WHISTLE));
         CeilingTorchBlock.register();
+        Cushions.register();
         Chalk.register();
         PayloadTypeRegistry.playC2S().register(SpitPayload.ID, SpitPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(SpitPayload.ID,

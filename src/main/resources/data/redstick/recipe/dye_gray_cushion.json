@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "group": "cushion_dye", "ingredients": [{"tag": "redstick:cushions"}, {"item": "minecraft:gray_dye"}], "result": {"id": "redstick:gray_cushion", "count": 1}}

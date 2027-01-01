@@ -67,6 +67,8 @@ public class RedStickClient implements ClientModInitializer {
         net.minecraft.client.render.block.entity.BlockEntityRendererFactories
                 .register(RedStickMod.AIR_FRYER_ENTITY, AirFryerRenderer::new);
 
+        EntityRendererRegistry.register(Cushions.ENTITY, CushionRenderer::new);
+
         EntityRendererRegistry.register(RedStickMod.BOUNCY_ARROW_ENTITY, BouncyArrowRenderer::new);
 
         BlockRenderLayerMap.INSTANCE.putBlock(RedStickMod.NIGHT_LIGHT, RenderLayer.getTranslucent());
