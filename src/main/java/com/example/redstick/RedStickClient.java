@@ -15,6 +15,9 @@ public class RedStickClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        BlockRenderLayerMap.INSTANCE.putBlock(RedStickMod.CEILING_TORCH, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(RedStickMod.CEILING_SOUL_TORCH, RenderLayer.getCutout());
+
         // Клавиша Z: плюнуть (можно поменять в настройках управления)
         net.minecraft.client.option.KeyBinding spitKey = net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper
                 .registerKeyBinding(new net.minecraft.client.option.KeyBinding("key.redstick.spit",

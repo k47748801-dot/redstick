@@ -185,8 +185,23 @@ public class RedStickMod implements ModInitializer {
                     net.minecraft.block.entity.BlockEntityType.Builder
                             .create(AirFryerBlockEntity::new, AIR_FRYER, MICROWAVE).build(null));
 
+    public static final Block CEILING_TORCH = Registry.register(
+            Registries.BLOCK,
+            Identifier.of(MOD_ID, "ceiling_torch"),
+            new CeilingTorchBlock(net.minecraft.item.Items.TORCH, net.minecraft.particle.ParticleTypes.FLAME,
+                    AbstractBlock.Settings.create().noCollision().breakInstantly().nonOpaque()
+                            .sounds(net.minecraft.sound.BlockSoundGroup.WOOD).luminance(state -> 14)));
+
+    public static final Block CEILING_SOUL_TORCH = Registry.register(
+            Registries.BLOCK,
+            Identifier.of(MOD_ID, "ceiling_soul_torch"),
+            new CeilingTorchBlock(net.minecraft.item.Items.SOUL_TORCH, net.minecraft.particle.ParticleTypes.SOUL_FIRE_FLAME,
+                    AbstractBlock.Settings.create().noCollision().breakInstantly().nonOpaque()
+                            .sounds(net.minecraft.sound.BlockSoundGroup.WOOD).luminance(state -> 10)));
+
     @Override
     public void onInitialize() {
+        CeilingTorchBlock.register();
         PayloadTypeRegistry.playC2S().register(SpitPayload.ID, SpitPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(SpitPayload.ID,
                 (payload, context) -> Spit.spit(context.player()));
