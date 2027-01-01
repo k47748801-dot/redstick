@@ -17,7 +17,12 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq x11-xserver-utils
-      - run: chmod +x gradlew && ./gradlew build
+      - run: |
+          chmod +x gradlew
+          YARN=$(curl -fsS https://meta.legacyfabric.net/v2/versions/yarn/1.8 | jq -r 'map(.build) | max')
+          echo "yarn build $YARN"
+          echo "ORG_GRADLE_PROJECT_yarn_build=$YARN" >> "$GITHUB_ENV"
+          ORG_GRADLE_PROJECT_yarn_build=$YARN ./gradlew build
       - name: check that the game starts
         timeout-minutes: 12
         run: |
@@ -29,6 +34,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd build/libs
-          zip f3f4-mod.zip f3f4-1.8.9-1.0.0.jar
-          gh release create f3f4-v1.0.0 f3f4-1.8.9-1.0.0.jar f3f4-mod.zip --target "$GITHUB_SHA" --title "F3+F4 1.0.0" --notes "Minecraft 1.8.9 Legacy Fabric" \
-            || gh release upload f3f4-v1.0.0 f3f4-1.8.9-1.0.0.jar f3f4-mod.zip --clobber
+          zip f3f4-mod.zip f3f4-1.8-1.0.0.jar
+          gh release create f3f4-1.8-v1.0.0 f3f4-1.8-1.0.0.jar f3f4-mod.zip --target "$GITHUB_SHA" --title "F3+F4 1.0.0" --notes "Minecraft 1.8 Legacy Fabric" \
+            || gh release upload f3f4-1.8-v1.0.0 f3f4-1.8-1.0.0.jar f3f4-mod.zip --clobber

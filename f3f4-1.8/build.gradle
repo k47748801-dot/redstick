@@ -5,7 +5,7 @@ plugins {
 
 version = '1.0.0'
 group = 'com.example.f3f4'
-base { archivesName = 'f3f4-1.8.9' }
+base { archivesName = 'f3f4-1.8' }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
