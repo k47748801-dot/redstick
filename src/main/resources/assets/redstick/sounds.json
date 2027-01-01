@@ -28,5 +28,11 @@
       "redstick:sulfoxide"
     ],
     "subtitle": "subtitles.redstick.monoxide"
+  },
+  "whistle": {
+    "sounds": [
+      "redstick:whistle"
+    ],
+    "subtitle": "subtitles.redstick.whistle"
   }
 }

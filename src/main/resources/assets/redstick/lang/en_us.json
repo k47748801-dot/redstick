@@ -65,5 +65,8 @@
   "item.redstick.chalk_mint": "Turquoise chalk",
   "item.redstick.chalk_green": "Green chalk",
   "item.redstick.chalk.hint": "Hold right click to draw. Punch a drawing to erase it",
-  "block.redstick.chalk_mark": "Chalk drawing"
+  "block.redstick.chalk_mark": "Chalk drawing",
+  "item.redstick.whistle": "Whistle",
+  "item.redstick.whistle.hint": "Right click to whistle",
+  "subtitles.redstick.whistle": "Whistle"
 }

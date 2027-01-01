@@ -65,5 +65,8 @@
   "item.redstick.chalk_mint": "Мелок (бирюзовый)",
   "item.redstick.chalk_green": "Мелок (зелёный)",
   "item.redstick.chalk.hint": "Зажми ПКМ и рисуй. Удар по рисунку стирает",
-  "block.redstick.chalk_mark": "Рисунок мелом"
+  "block.redstick.chalk_mark": "Рисунок мелом",
+  "item.redstick.whistle": "Свисток",
+  "item.redstick.whistle.hint": "ПКМ — свистнуть",
+  "subtitles.redstick.whistle": "Свисток"
 }

@@ -199,8 +199,21 @@ public class RedStickMod implements ModInitializer {
                     AbstractBlock.Settings.create().noCollision().breakInstantly().nonOpaque()
                             .sounds(net.minecraft.sound.BlockSoundGroup.WOOD).luminance(state -> 10)));
 
+    public static final SoundEvent WHISTLE_SOUND = Registry.register(
+            Registries.SOUND_EVENT,
+            Identifier.of(MOD_ID, "whistle"),
+            SoundEvent.of(Identifier.of(MOD_ID, "whistle")));
+
+    public static final Item WHISTLE = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "whistle"),
+            new WhistleItem(new Item.Settings().maxCount(1)));
+
     @Override
     public void onInitialize() {
+        WhistleItem.register();
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS)
+                .register(entries -> entries.add(WHISTLE));
         CeilingTorchBlock.register();
         Chalk.register();
         PayloadTypeRegistry.playC2S().register(SpitPayload.ID, SpitPayload.CODEC);
