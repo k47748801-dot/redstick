@@ -86,5 +86,9 @@
   "item.redstick.green_cushion": "Зелёный пуфик",
   "item.redstick.red_cushion": "Красный пуфик",
   "item.redstick.black_cushion": "Чёрный пуфик",
-  "entity.redstick.cushion": "Пуфик"
+  "entity.redstick.cushion": "Пуфик",
+  "item.redstick.sparkler": "Бенгальский огонь",
+  "item.redstick.lit_sparkler": "Горящий бенгальский огонь",
+  "item.redstick.sparkler.hint": "ПКМ по факелу — зажечь",
+  "block.redstick.unlit_torch": "Потухший факел"
 }

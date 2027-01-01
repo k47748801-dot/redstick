@@ -86,5 +86,9 @@
   "item.redstick.green_cushion": "Green Cushion",
   "item.redstick.red_cushion": "Red Cushion",
   "item.redstick.black_cushion": "Black Cushion",
-  "entity.redstick.cushion": "Cushion"
+  "entity.redstick.cushion": "Cushion",
+  "item.redstick.sparkler": "Sparkler",
+  "item.redstick.lit_sparkler": "Lit sparkler",
+  "item.redstick.sparkler.hint": "Right click a torch to light it",
+  "block.redstick.unlit_torch": "Unlit torch"
 }

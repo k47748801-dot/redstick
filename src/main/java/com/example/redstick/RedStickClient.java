@@ -49,6 +49,7 @@ public class RedStickClient implements ClientModInitializer {
 
         net.minecraft.client.render.block.entity.BlockEntityRendererFactories
                 .register(Chalk.MARK_ENTITY, ChalkMarkRenderer::new);
+        BlockRenderLayerMap.INSTANCE.putBlock(Sparklers.UNLIT_TORCH, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(RedStickMod.CEILING_TORCH, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(RedStickMod.CEILING_SOUL_TORCH, RenderLayer.getCutout());
 
