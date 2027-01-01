@@ -37,6 +37,7 @@ public class LivingEntityRendererMixin {
             if (scale.getModifier(com.example.redstick.MonoxideItem.DISTORT) != null) redstick$style = 1;
             if (scale.getModifier(com.example.redstick.MonoxideItem.MEMO) != null) redstick$style = 2;
             if (scale.getModifier(com.example.redstick.MonoxideItem.BLADE) != null) redstick$style = 3;
+            if (scale.getModifier(com.example.redstick.MonoxideItem.SULF) != null) redstick$style = 4;
         }
         matrices.push();
         var random = entity.getRandom();
@@ -54,6 +55,18 @@ public class LivingEntityRendererMixin {
             matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Z.rotationDegrees(time * 22));
             matrices.scale(1.3F, 1.0F, 0.06F);
             matrices.translate(0, -middle, 0);
+        } else if (redstick$style == 4) {
+            // sulfoxide: перекашивается волнами, как желе, и переворачивается вверх ногами
+            if ((int) (time / 12) % 2 == 1) {
+                matrices.translate(0, middle, 0);
+                matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Z.rotationDegrees(180));
+                matrices.translate(0, -middle, 0);
+            }
+            float wave = net.minecraft.util.math.MathHelper.sin(time * 0.9F);
+            matrices.multiplyPositionMatrix(new org.joml.Matrix4f()
+                    .m10(wave * 0.9F)
+                    .m12(net.minecraft.util.math.MathHelper.cos(time * 0.7F) * 0.5F));
+            matrices.scale(1.0F + wave * 0.5F, 1.0F - wave * 0.4F, 1.0F + wave * 0.5F);
         } else if (redstick$style == 3) {
             // Клинок: рывки вбок и наклоны
             matrices.translate((random.nextInt(3) - 1) * 0.5F, 0, 0);
@@ -72,6 +85,9 @@ public class LivingEntityRendererMixin {
         long step = System.currentTimeMillis() / 100;
         if (redstick$style == 1) {
             return 0xFF000000 | (int) (System.nanoTime() / 1000 % 0xFFFFFF);
+        }
+        if (redstick$style == 4) {
+            return step % 4 < 2 ? 0xFFFF1830 : step % 4 == 2 ? 0xFFFFFFFF : 0xFF200004;
         }
         if (redstick$style == 2) {
             return step % 2 == 0 ? 0xFF30FF60 : 0xFF103018;

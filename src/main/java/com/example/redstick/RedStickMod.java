@@ -158,6 +158,16 @@ public class RedStickMod implements ModInitializer {
             Identifier.of(MOD_ID, "hammock"),
             new HammockItem(new Item.Settings()));
 
+    public static final SoundEvent SULFOXIDE_SOUND = Registry.register(
+            Registries.SOUND_EVENT,
+            Identifier.of(MOD_ID, "sulfoxide"),
+            SoundEvent.of(Identifier.of(MOD_ID, "sulfoxide")));
+
+    public static final Item SULFOXIDE = Registry.register(
+            Registries.ITEM,
+            Identifier.of(MOD_ID, "sulfoxide"),
+            new MonoxideItem(new Item.Settings().maxCount(1)));
+
     @Override
     public void onInitialize() {
         Hammocks.register();
@@ -170,6 +180,9 @@ public class RedStickMod implements ModInitializer {
         MonoxideItem.init();
         MonoxideItem.register(MONOXIDE, MONOXIDE_SOUND, 60, MonoxideItem.DISTORT);
         MonoxideItem.register(MEMOXIDE, MEMOXIDE_SOUND, 88, MonoxideItem.MEMO);
+        MonoxideItem.register(SULFOXIDE, SULFOXIDE_SOUND, 88, MonoxideItem.SULF);
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
+                .register(entries -> entries.add(SULFOXIDE));
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
                 .register(entries -> entries.add(MEMOXIDE));
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)

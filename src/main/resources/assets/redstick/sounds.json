@@ -22,5 +22,11 @@
       "redstick:memoxide"
     ],
     "subtitle": "subtitles.redstick.monoxide"
+  },
+  "sulfoxide": {
+    "sounds": [
+      "redstick:sulfoxide"
+    ],
+    "subtitle": "subtitles.redstick.monoxide"
   }
 }

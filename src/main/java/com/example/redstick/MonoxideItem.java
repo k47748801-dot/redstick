@@ -29,6 +29,7 @@ public class MonoxideItem extends Item {
     public static final Identifier DISTORT = Identifier.of(RedStickMod.MOD_ID, "distort");
     public static final Identifier MEMO = Identifier.of(RedStickMod.MOD_ID, "memo");
     public static final Identifier BLADE = Identifier.of(RedStickMod.MOD_ID, "blade");
+    public static final Identifier SULF = Identifier.of(RedStickMod.MOD_ID, "sulf");
     private static final List<Victim> ACTIVE = new ArrayList<>();
 
     private static final class Victim {
@@ -97,6 +98,24 @@ public class MonoxideItem extends Item {
         if (--v.ticks > 0) {
             // Искажение усиливается к концу
             double power = 1.0 - (double) v.ticks / v.duration;
+            if (v.style.equals(SULF)) {
+                // sulfoxide: моб подпрыгивает рывками и крутится в красном дыму
+                if (scale != null) {
+                    scale.addTemporaryModifier(new EntityAttributeModifier(SULF, 0.001,
+                            EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                }
+                mob.requestTeleport(v.pos.x, v.pos.y + Math.abs(Math.sin(v.ticks * 0.5)) * (0.2 + power), v.pos.z);
+                float turn = v.ticks / 4 * 90;
+                mob.setYaw(turn);
+                mob.setBodyYaw(turn);
+                mob.setHeadYaw(turn);
+                var red = new net.minecraft.particle.DustParticleEffect(
+                        new org.joml.Vector3f(0.8F, 0.0F, 0.05F), 1.4F);
+                world.spawnParticles(red, mob.getX(), mob.getBodyY(0.5), mob.getZ(), 18, 0.6, 0.6, 0.6, 0);
+                world.spawnParticles(ParticleTypes.SQUID_INK, mob.getX(), mob.getBodyY(0.5), mob.getZ(),
+                        3, 0.3, 0.4, 0.3, 0.05);
+                return false;
+            }
             if (v.style.equals(MEMO)) {
                 // Memoxide: моб сжимается, взлетает по спирали и "стирается из памяти"
                 if (scale != null) {

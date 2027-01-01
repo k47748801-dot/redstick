@@ -46,5 +46,6 @@
   "redstick.hammock.side": "Нажми на боковую сторону блока",
   "redstick.hammock.line": "Опоры должны стоять ровно напротив, на одной высоте, и между ними 2-12 блоков",
   "redstick.hammock.busy": "Между опорами что-то мешает",
-  "redstick.hammock.day": "Спать можно только ночью. Shift + ПКМ — просто лечь"
+  "redstick.hammock.day": "Спать можно только ночью. Shift + ПКМ — просто лечь",
+  "item.redstick.sulfoxide": "sulfoxide"
 }
