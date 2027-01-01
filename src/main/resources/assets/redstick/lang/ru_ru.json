@@ -54,5 +54,16 @@
   "redstick.air_fryer.put": "Нажми ПКМ ещё раз, чтобы закрыть",
   "block.redstick.microwave": "Микроволновка",
   "key.redstick.spit": "Плюнуть",
-  "category.redstick": "Мои предметы"
+  "category.redstick": "Мои предметы",
+  "item.redstick.chalk_white": "Мелок (белый)",
+  "item.redstick.chalk_yellow": "Мелок (жёлтый)",
+  "item.redstick.chalk_orange": "Мелок (оранжевый)",
+  "item.redstick.chalk_red": "Мелок (красный)",
+  "item.redstick.chalk_pink": "Мелок (розовый)",
+  "item.redstick.chalk_purple": "Мелок (фиолетовый)",
+  "item.redstick.chalk_blue": "Мелок (голубой)",
+  "item.redstick.chalk_mint": "Мелок (бирюзовый)",
+  "item.redstick.chalk_green": "Мелок (зелёный)",
+  "item.redstick.chalk.hint": "Зажми ПКМ и рисуй. Удар по рисунку стирает",
+  "block.redstick.chalk_mark": "Рисунок мелом"
 }

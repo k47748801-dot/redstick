@@ -202,6 +202,7 @@ public class RedStickMod implements ModInitializer {
     @Override
     public void onInitialize() {
         CeilingTorchBlock.register();
+        Chalk.register();
         PayloadTypeRegistry.playC2S().register(SpitPayload.ID, SpitPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(SpitPayload.ID,
                 (payload, context) -> Spit.spit(context.player()));

@@ -54,5 +54,16 @@
   "redstick.air_fryer.put": "Right click again to close",
   "block.redstick.microwave": "Microwave",
   "key.redstick.spit": "Spit",
-  "category.redstick": "My Items"
+  "category.redstick": "My Items",
+  "item.redstick.chalk_white": "White chalk",
+  "item.redstick.chalk_yellow": "Yellow chalk",
+  "item.redstick.chalk_orange": "Orange chalk",
+  "item.redstick.chalk_red": "Red chalk",
+  "item.redstick.chalk_pink": "Pink chalk",
+  "item.redstick.chalk_purple": "Purple chalk",
+  "item.redstick.chalk_blue": "Blue chalk",
+  "item.redstick.chalk_mint": "Turquoise chalk",
+  "item.redstick.chalk_green": "Green chalk",
+  "item.redstick.chalk.hint": "Hold right click to draw. Punch a drawing to erase it",
+  "block.redstick.chalk_mark": "Chalk drawing"
 }
