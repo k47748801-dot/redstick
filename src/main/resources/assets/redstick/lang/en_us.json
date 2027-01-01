@@ -47,5 +47,9 @@
   "redstick.hammock.line": "Supports must be in line, same height, 2-12 blocks apart",
   "redstick.hammock.busy": "Something is in the way",
   "redstick.hammock.day": "You can only sleep at night. Shift + right click to lie down",
-  "item.redstick.sulfoxide": "sulfoxide"
+  "item.redstick.sulfoxide": "sulfoxide",
+  "block.redstick.air_fryer": "Air Fryer",
+  "redstick.air_fryer.food": "Only food goes in here",
+  "redstick.air_fryer.wait": "Cooking... %s s left",
+  "redstick.air_fryer.put": "Right click again to close"
 }

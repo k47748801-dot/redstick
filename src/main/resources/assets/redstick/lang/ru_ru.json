@@ -47,5 +47,9 @@
   "redstick.hammock.line": "Опоры должны стоять ровно напротив, на одной высоте, и между ними 2-12 блоков",
   "redstick.hammock.busy": "Между опорами что-то мешает",
   "redstick.hammock.day": "Спать можно только ночью. Shift + ПКМ — просто лечь",
-  "item.redstick.sulfoxide": "sulfoxide"
+  "item.redstick.sulfoxide": "sulfoxide",
+  "block.redstick.air_fryer": "Аэрогриль",
+  "redstick.air_fryer.food": "Сюда можно класть только еду",
+  "redstick.air_fryer.wait": "Готовится... осталось %s сек.",
+  "redstick.air_fryer.put": "Нажми ПКМ ещё раз, чтобы закрыть"
 }

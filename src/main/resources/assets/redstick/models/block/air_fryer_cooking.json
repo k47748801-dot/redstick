@@ -1,0 +1,10 @@
+{
+  "parent": "redstick:block/air_fryer",
+  "textures": {
+    "body": "redstick:block/air_fryer_body",
+    "silver": "redstick:block/air_fryer_silver",
+    "hole": "redstick:block/air_fryer_hole",
+    "screen": "redstick:block/air_fryer_screen_on",
+    "particle": "redstick:block/air_fryer_body"
+  }
+}
