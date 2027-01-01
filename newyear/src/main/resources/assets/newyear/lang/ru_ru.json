@@ -1,0 +1,10 @@
+{
+  "item.newyear.tree": "Большая ёлка",
+  "item.newyear.garland": "Гирлянда",
+  "entity.newyear.tree": "Ёлка",
+  "item.newyear.tree.hint": "Поставь на пол. Нужно 6 блоков высоты",
+  "item.newyear.garland.hint": "Зажми ПКМ на ёлке",
+  "newyear.progress": "Гирлянда: %s%%",
+  "newyear.done": "На этой ёлке уже есть гирлянда",
+  "newyear.no_room": "Тут мало места для ёлки"
+}

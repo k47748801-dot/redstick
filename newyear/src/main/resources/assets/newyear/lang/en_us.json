@@ -1,0 +1,10 @@
+{
+  "item.newyear.tree": "Big Christmas tree",
+  "item.newyear.garland": "Garland",
+  "entity.newyear.tree": "Christmas tree",
+  "item.newyear.tree.hint": "Place on the floor. Needs 6 blocks of height",
+  "item.newyear.garland.hint": "Hold right click on the tree",
+  "newyear.progress": "Garland: %s%%",
+  "newyear.done": "This tree already has a garland",
+  "newyear.no_room": "Not enough room for the tree"
+}

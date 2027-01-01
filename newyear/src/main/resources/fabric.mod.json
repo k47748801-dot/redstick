@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "newyear",
+  "version": "1.0.0",
+  "name": "Новогодняя ёлка",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.newyear.NewYearMod"
+    ],
+    "client": [
+      "com.example.newyear.NewYearClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
