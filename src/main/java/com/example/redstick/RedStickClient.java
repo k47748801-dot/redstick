@@ -15,6 +15,18 @@ public class RedStickClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        // Клавиша Z: плюнуть (можно поменять в настройках управления)
+        net.minecraft.client.option.KeyBinding spitKey = net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper
+                .registerKeyBinding(new net.minecraft.client.option.KeyBinding("key.redstick.spit",
+                        org.lwjgl.glfw.GLFW.GLFW_KEY_Z, "category.redstick"));
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (spitKey.wasPressed()) {
+                if (client.player != null) {
+                    ClientPlayNetworking.send(new SpitPayload());
+                }
+            }
+        });
+
         net.minecraft.client.render.block.entity.BlockEntityRendererFactories
                 .register(RedStickMod.AIR_FRYER_ENTITY, AirFryerRenderer::new);
 

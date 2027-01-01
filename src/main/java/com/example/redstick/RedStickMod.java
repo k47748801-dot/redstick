@@ -187,6 +187,9 @@ public class RedStickMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        PayloadTypeRegistry.playC2S().register(SpitPayload.ID, SpitPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(SpitPayload.ID,
+                (payload, context) -> Spit.spit(context.player()));
         Item microwaveItem = Registry.register(Registries.ITEM,
                 Identifier.of(MOD_ID, "microwave"),
                 new BlockItem(MICROWAVE, new Item.Settings()));

@@ -52,5 +52,7 @@
   "redstick.air_fryer.food": "Сюда можно класть только еду",
   "redstick.air_fryer.wait": "Готовится... осталось %s. Shift + ПКМ — отменить",
   "redstick.air_fryer.put": "Нажми ПКМ ещё раз, чтобы закрыть",
-  "block.redstick.microwave": "Микроволновка"
+  "block.redstick.microwave": "Микроволновка",
+  "key.redstick.spit": "Плюнуть",
+  "category.redstick": "Мои предметы"
 }

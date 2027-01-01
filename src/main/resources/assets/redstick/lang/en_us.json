@@ -52,5 +52,7 @@
   "redstick.air_fryer.food": "Only food goes in here",
   "redstick.air_fryer.wait": "Cooking... %s left. Sneak + right click to cancel",
   "redstick.air_fryer.put": "Right click again to close",
-  "block.redstick.microwave": "Microwave"
+  "block.redstick.microwave": "Microwave",
+  "key.redstick.spit": "Spit",
+  "category.redstick": "My Items"
 }
