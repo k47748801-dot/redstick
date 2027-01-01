@@ -12,9 +12,41 @@ import org.spongepowered.asm.mixin.MixinEnvironment;
 
 public class RedStickClient implements ClientModInitializer {
     private Perspective before;
+    private Perspective beforeScratch;
+    private boolean scratching;
 
     @Override
     public void onInitializeClient() {
+        // Держишь L — персонаж чешет затылок (вид сзади, чтобы было видно)
+        ClientTickEvents.START_CLIENT_TICK.register(client -> {
+            if (client.player == null) {
+                scratching = false;
+                beforeScratch = null;
+                return;
+            }
+            boolean hold = client.currentScreen == null && net.minecraft.client.util.InputUtil.isKeyPressed(
+                    client.getWindow().getHandle(), org.lwjgl.glfw.GLFW.GLFW_KEY_L);
+            // L в игре открывает достижения — пока чешемся, не даём им открыться
+            if (client.currentScreen == null
+                    && client.options.advancementsKey.matchesKey(org.lwjgl.glfw.GLFW.GLFW_KEY_L, 0)) {
+                while (client.options.advancementsKey.wasPressed()) {
+                    // просто забираем нажатие
+                }
+            }
+            if (hold == scratching) {
+                return;
+            }
+            scratching = hold;
+            ClientPlayNetworking.send(new ScratchPayload(hold));
+            if (hold && client.options.getPerspective() == Perspective.FIRST_PERSON) {
+                beforeScratch = Perspective.FIRST_PERSON;
+                client.options.setPerspective(Perspective.THIRD_PERSON_BACK);
+            } else if (!hold && beforeScratch != null) {
+                client.options.setPerspective(beforeScratch);
+                beforeScratch = null;
+            }
+        });
+
         net.minecraft.client.render.block.entity.BlockEntityRendererFactories
                 .register(Chalk.MARK_ENTITY, ChalkMarkRenderer::new);
         BlockRenderLayerMap.INSTANCE.putBlock(RedStickMod.CEILING_TORCH, RenderLayer.getCutout());

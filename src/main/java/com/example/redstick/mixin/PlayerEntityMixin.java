@@ -28,6 +28,13 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Ragdoll 
             DataTracker.registerData(PlayerEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 
     @Unique
+    private static final TrackedData<Boolean> REDSTICK_SCRATCH =
+            DataTracker.registerData(PlayerEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+
+    public boolean redstick$isScratching() { return dataTracker.get(REDSTICK_SCRATCH); }
+    public void redstick$setScratching(boolean scratching) { dataTracker.set(REDSTICK_SCRATCH, scratching); }
+
+    @Unique
     private static final TrackedData<Integer> REDSTICK_LIE =
             DataTracker.registerData(PlayerEntity.class, TrackedDataHandlerRegistry.INTEGER);
     @Unique
@@ -57,6 +64,7 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Ragdoll 
         builder.add(REDSTICK_RAGDOLL, 0);
         builder.add(REDSTICK_SOOTY, false);
         builder.add(REDSTICK_LIE, -1);
+        builder.add(REDSTICK_SCRATCH, false);
     }
 
     // Пока раггдол, персонаж лежит
@@ -75,6 +83,10 @@ public abstract class PlayerEntityMixin extends LivingEntity implements Ragdoll 
     private void redstick$tick(CallbackInfo ci) {
         if (!(getWorld() instanceof ServerWorld world)) {
             return;
+        }
+        if (redstick$isScratching() && age % 6 == 0) {
+            world.playSound(null, getX(), getEyeY(), getZ(), com.example.redstick.RedStickMod.SCRATCH_SOUND,
+                    net.minecraft.sound.SoundCategory.PLAYERS, 0.8F, 0.9F + random.nextFloat() * 0.2F);
         }
         // Встаём: отошёл в сторону, снова нажал Shift или гамак пропал
         if (redstick$getLie() >= 0) {

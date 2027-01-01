@@ -68,5 +68,6 @@
   "block.redstick.chalk_mark": "Рисунок мелом",
   "item.redstick.whistle": "Свисток",
   "item.redstick.whistle.hint": "ПКМ — свистнуть",
-  "subtitles.redstick.whistle": "Свисток"
+  "subtitles.redstick.whistle": "Свисток",
+  "subtitles.redstick.scratch": "Чешет затылок"
 }

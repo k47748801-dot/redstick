@@ -34,5 +34,11 @@
       "redstick:whistle"
     ],
     "subtitle": "subtitles.redstick.whistle"
+  },
+  "scratch": {
+    "sounds": [
+      "redstick:scratch"
+    ],
+    "subtitle": "subtitles.redstick.scratch"
   }
 }

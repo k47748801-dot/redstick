@@ -209,8 +209,16 @@ public class RedStickMod implements ModInitializer {
             Identifier.of(MOD_ID, "whistle"),
             new WhistleItem(new Item.Settings().maxCount(1)));
 
+    public static final SoundEvent SCRATCH_SOUND = Registry.register(
+            Registries.SOUND_EVENT,
+            Identifier.of(MOD_ID, "scratch"),
+            SoundEvent.of(Identifier.of(MOD_ID, "scratch")));
+
     @Override
     public void onInitialize() {
+        PayloadTypeRegistry.playC2S().register(ScratchPayload.ID, ScratchPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(ScratchPayload.ID, (payload, context) ->
+                ((Ragdoll) context.player()).redstick$setScratching(payload.on()));
         WhistleItem.register();
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS)
                 .register(entries -> entries.add(WHISTLE));
