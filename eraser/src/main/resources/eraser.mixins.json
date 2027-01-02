@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.example.eraser.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LivingEntityMixin"
+  ],
+  "client": [
+    "SheepWoolMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

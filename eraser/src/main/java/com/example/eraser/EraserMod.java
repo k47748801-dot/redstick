@@ -2,6 +2,10 @@ package com.example.eraser;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.server.world.ServerWorld;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.EntityType;
@@ -34,6 +38,29 @@ public class EraserMod implements ModInitializer {
     @Override
     public void onInitialize() {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> entries.add(SPONGE));
+
+        // То же самое с мобами
+        UseEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
+            if (!player.getStackInHand(hand).isOf(SPONGE) || player.isSpectator() || !player.canModifyBlocks()
+                    || !(entity instanceof LivingEntity living) || !living.isAlive()) {
+                return ActionResult.PASS;
+            }
+            if (world instanceof ServerWorld server) {
+                Erasable target = (Erasable) living;
+                if (player.isSneaking()) {
+                    if (target.eraser$getStage() > 0) {
+                        target.eraser$setStage(0);
+                        world.playSound(null, living.getBlockPos(), SoundEvents.ITEM_BUCKET_EMPTY,
+                                SoundCategory.BLOCKS, 0.6F, 1.6F);
+                    }
+                } else if (target.eraser$wipe()) {
+                    living.playSound(SoundEvents.BLOCK_WET_SPONGE_HIT, 1.0F, 1.2F);
+                    server.spawnParticles(ParticleTypes.SPLASH, living.getX(), living.getBodyY(0.7), living.getZ(),
+                            12, 0.3, 0.3, 0.3, 0.0);
+                }
+            }
+            return ActionResult.success(world.isClient);
+        });
 
         // Срабатывает раньше самого блока, поэтому сундуки и двери не открываются, а стираются
         UseBlockCallback.EVENT.register((player, world, hand, hit) -> {

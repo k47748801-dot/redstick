@@ -32,6 +32,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd build/libs
-          zip eraser-mod.zip eraser-1.0.0.jar
-          gh release create eraser-v1.0.0 eraser-1.0.0.jar eraser-mod.zip --target "$GITHUB_SHA" --title "Eraser sponge 1.0.0" --notes "Minecraft 1.21.1 Fabric" --latest=false \
-            || gh release upload eraser-v1.0.0 eraser-1.0.0.jar eraser-mod.zip --clobber
+          zip eraser-mod.zip eraser-1.1.0.jar
+          gh release create eraser-v1.1.0 eraser-1.1.0.jar eraser-mod.zip --target "$GITHUB_SHA" --title "Eraser sponge 1.1.0" --notes "Minecraft 1.21.1 Fabric" --latest=false \
+            || gh release upload eraser-v1.1.0 eraser-1.1.0.jar eraser-mod.zip --clobber
