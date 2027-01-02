@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "woolsigns:item/pink_wool_sign"
+ }
+}

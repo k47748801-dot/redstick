@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "group": "wool_sign",
+ "pattern": [
+  "###",
+  "###",
+  " S "
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:light_gray_wool"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "woolsigns:light_gray_wool_sign",
+  "count": 3
+ }
+}
