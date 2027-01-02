@@ -186,17 +186,17 @@ public final class Trip {
     private static void zigzag(float t) {
         int count = 1 + (int) Math.min(8, (t - 44) / 2.5F);
         for (int k = 0; k < count; k++) {
-            Random random = new Random(k * 131L + 5);
             float slope = k % 2 == 0 ? 1.0F : -1.0F;
-            float start = random.nextFloat() * (w + h) - h * 0.5F;
-            float width = h * (0.18F + random.nextFloat() * 0.12F);
-            float grown = Math.min(1.0F, (t - 44 - k * 2.0F) / 5.0F) * h;
-            for (float y = 0; y < grown; y += 2.0F) {
-                float x = start + slope * y;
-                int color = ((int) (y / 2 + t * 10)) % 2 == 0 ? 0xF0202020 : 0xF0D8D8D8;
-                rect(x, y, x + width, y + 1.0F, color);
-                rect(x, y + 1.0F, x + width, y + 2.0F, ((int) (y / 8)) % 3 == 0
-                        ? hsv(k * 0.23F, 0.8F, 0.8F, 0.9F) : 0xF0808080);
+            // равномерно по всей ширине экрана
+            float start = ((k * 0.38F + 0.15F) % 1.0F) * w - slope * h * 0.5F;
+            float width = h * 0.22F;
+            float grown = MathHelper.clamp((t - 44 - k * 2.0F) / 4.0F, 0, 1) * h;
+            float move = (t * 6) % 6.0F;
+            for (float i = 0; i < width; i += 3.0F) {
+                int n = (int) (i / 3);
+                int color = n % 2 == 0 ? 0xFF181818 : n % 6 == 1 ? hsv(k * 0.23F, 0.8F, 0.9F, 1.0F) : 0xFFD8D8D8;
+                float x = start + i + move;
+                quad(x, 0, x + 3, 0, x + 3 + slope * grown, grown, x + slope * grown, grown, color);
             }
         }
     }
