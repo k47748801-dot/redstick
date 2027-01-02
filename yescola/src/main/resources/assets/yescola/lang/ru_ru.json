@@ -1,0 +1,6 @@
+{
+ "item.yescola.cola": "Кола Yes!",
+ "item.yescola.cola.hint": "Зажми ПКМ, чтобы пить. 100 глотков",
+ "yescola.left": "Осталось глотков: %s",
+ "yescola.empty": "Кола кончилась"
+}

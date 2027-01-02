@@ -1,0 +1,6 @@
+{
+ "item.yescola.cola": "Yes! Cola",
+ "item.yescola.cola.hint": "Hold right click to drink. 100 sips",
+ "yescola.left": "Sips left: %s",
+ "yescola.empty": "The cola is gone"
+}
