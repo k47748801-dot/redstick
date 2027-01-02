@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "calmcreepers",
+  "version": "1.0.0",
+  "name": "Спокойные криперы",
+  "description": "Днём криперы нейтральные, ночью злые",
+  "environment": "*",
+  "entrypoints": {
+    "client": ["com.example.calmcreepers.CalmClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  },
+  "mixins": ["calmcreepers.mixins.json"]
+}
