@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "eraser:sponge"}, {"item": "minecraft:redstone"}], "result": {"id": "eraser:instant_sponge", "count": 1}}

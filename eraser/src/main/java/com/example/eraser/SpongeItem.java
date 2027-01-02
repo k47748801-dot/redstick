@@ -15,6 +15,6 @@ public class SpongeItem extends Item {
 
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-        tooltip.add(Text.translatable("item.eraser.sponge.hint").formatted(Formatting.GRAY));
+        tooltip.add(Text.translatable(getTranslationKey() + ".hint").formatted(Formatting.GRAY));
     }
 }

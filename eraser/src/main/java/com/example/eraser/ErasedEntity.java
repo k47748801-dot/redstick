@@ -51,6 +51,13 @@ public class ErasedEntity extends Entity {
                 getX(), getY() + 1.05, getZ(), 12, 0.3, 0.05, 0.3, 0.0);
     }
 
+    public void wipeAll() {
+        if (getStage() < FULL) {
+            dataTracker.set(STAGE, FULL);
+            playSound(SoundEvents.BLOCK_WET_SPONGE_HIT, 1.0F, 0.8F);
+        }
+    }
+
     @Override
     public void tick() {
         // блок сломали или заменили — стирать больше нечего

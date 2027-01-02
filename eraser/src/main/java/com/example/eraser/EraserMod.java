@@ -12,6 +12,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
+import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.sound.SoundCategory;
@@ -35,13 +36,19 @@ public class EraserMod implements ModInitializer {
     public static final Item SPONGE = Registry.register(
             Registries.ITEM, Identifier.of(MOD_ID, "sponge"), new SpongeItem(new Item.Settings().maxCount(1)));
 
+    public static final Item INSTANT_SPONGE = Registry.register(
+            Registries.ITEM, Identifier.of(MOD_ID, "instant_sponge"), new SpongeItem(new Item.Settings().maxCount(1)));
+
     @Override
     public void onInitialize() {
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> entries.add(SPONGE));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
+            entries.add(SPONGE);
+            entries.add(INSTANT_SPONGE);
+        });
 
         // То же самое с мобами
         UseEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
-            if (!player.getStackInHand(hand).isOf(SPONGE) || player.isSpectator() || !player.canModifyBlocks()
+            if (!(player.getStackInHand(hand).getItem() instanceof SpongeItem) || player.isSpectator() || !player.canModifyBlocks()
                     || !(entity instanceof LivingEntity living) || !living.isAlive()) {
                 return ActionResult.PASS;
             }
@@ -53,7 +60,7 @@ public class EraserMod implements ModInitializer {
                         world.playSound(null, living.getBlockPos(), SoundEvents.ITEM_BUCKET_EMPTY,
                                 SoundCategory.BLOCKS, 0.6F, 1.6F);
                     }
-                } else if (target.eraser$wipe()) {
+                } else if (wipeMob(target, player.getStackInHand(hand))) {
                     living.playSound(SoundEvents.BLOCK_WET_SPONGE_HIT, 1.0F, 1.2F);
                     server.spawnParticles(ParticleTypes.SPLASH, living.getX(), living.getBodyY(0.7), living.getZ(),
                             12, 0.3, 0.3, 0.3, 0.0);
@@ -64,7 +71,7 @@ public class EraserMod implements ModInitializer {
 
         // Срабатывает раньше самого блока, поэтому сундуки и двери не открываются, а стираются
         UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
-            if (!player.getStackInHand(hand).isOf(SPONGE) || player.isSpectator() || !player.canModifyBlocks()) {
+            if (!(player.getStackInHand(hand).getItem() instanceof SpongeItem) || player.isSpectator() || !player.canModifyBlocks()) {
                 return ActionResult.PASS;
             }
             BlockPos pos = hit.getBlockPos();
@@ -94,8 +101,23 @@ public class EraserMod implements ModInitializer {
             } else {
                 erased = found.get(0);
             }
-            erased.wipe();
+            if (player.getStackInHand(hand).isOf(INSTANT_SPONGE)) {
+                erased.wipeAll();
+            } else {
+                erased.wipe();
+            }
             return ActionResult.SUCCESS;
         });
+    }
+
+    private static boolean wipeMob(Erasable target, ItemStack sponge) {
+        if (!sponge.isOf(INSTANT_SPONGE)) {
+            return target.eraser$wipe();
+        }
+        if (target.eraser$getStage() >= ErasedEntity.FULL) {
+            return false;
+        }
+        target.eraser$setStage(ErasedEntity.FULL);
+        return true;
     }
 }
