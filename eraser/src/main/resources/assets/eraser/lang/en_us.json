@@ -1,0 +1,5 @@
+{
+  "item.eraser.sponge": "Eraser sponge",
+  "item.eraser.sponge.hint": "Hold right click on a block. Sneak to restore",
+  "entity.eraser.erased": "Erased texture"
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "eraser",
+  "version": "1.0.0",
+  "name": "Стирающая губка",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.eraser.EraserMod"
+    ],
+    "client": [
+      "com.example.eraser.EraserClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

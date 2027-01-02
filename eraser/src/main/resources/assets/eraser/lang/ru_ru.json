@@ -1,0 +1,5 @@
+{
+  "item.eraser.sponge": "Стирающая губка",
+  "item.eraser.sponge.hint": "Зажми ПКМ на блоке. Shift + ПКМ — вернуть",
+  "entity.eraser.erased": "Стёртая текстура"
+}
