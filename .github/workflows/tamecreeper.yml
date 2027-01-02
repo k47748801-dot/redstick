@@ -32,6 +32,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd build/libs
-          zip tamecreeper-mod.zip tamecreeper-1.0.0.jar
-          gh release create tamecreeper-v1.0.0 tamecreeper-1.0.0.jar tamecreeper-mod.zip --target "$GITHUB_SHA" --title "Tamed creeper 1.0.0" --notes "Minecraft 1.21.1 Fabric" --latest=false \
-            || gh release upload tamecreeper-v1.0.0 tamecreeper-1.0.0.jar tamecreeper-mod.zip --clobber
+          zip tamecreeper-mod.zip tamecreeper-1.1.0.jar
+          gh release create tamecreeper-v1.1.0 tamecreeper-1.1.0.jar tamecreeper-mod.zip --target "$GITHUB_SHA" --title "Tamed creeper 1.1.0" --notes "Minecraft 1.21.1 Fabric" --latest=false \
+            || gh release upload tamecreeper-v1.1.0 tamecreeper-1.1.0.jar tamecreeper-mod.zip --clobber

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "tamecreeper",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Ручной крипер",
   "environment": "*",
   "entrypoints": {
