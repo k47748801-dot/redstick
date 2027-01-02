@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "sitstairs",
+  "version": "1.0.0",
+  "name": "Сидеть на ступеньках",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.sitstairs.SitMod"],
+    "client": ["com.example.sitstairs.SitClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
