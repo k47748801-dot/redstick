@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.example.netherbed.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["BedBlockMixin", "ServerPlayerEntityMixin", "ServerWorldMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

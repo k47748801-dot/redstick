@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "netherbed",
+  "version": "1.0.0",
+  "name": "Кровати в незере",
+  "description": "В незере можно спать на любых кроватях",
+  "environment": "*",
+  "entrypoints": {
+    "client": ["com.example.netherbed.NetherBedClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  },
+  "mixins": ["netherbed.mixins.json"]
+}
