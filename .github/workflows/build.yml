@@ -2,7 +2,7 @@ name: build
 on:
   workflow_dispatch:
   push:
-    paths-ignore: ['yescola/**', '.github/workflows/yescola.yml', 'tamecreeper/**', '.github/workflows/tamecreeper.yml', 'calmcreepers/**', '.github/workflows/calmcreepers.yml', 'eternalrgb/**', '.github/workflows/eternalrgb.yml', 'woolsigns/**', '.github/workflows/woolsigns.yml', 'woolstairs/**', '.github/workflows/woolstairs.yml', 'sitstairs/**', '.github/workflows/sitstairs.yml', 'daycounter/**', '.github/workflows/daycounter.yml', 'netherbed/**', '.github/workflows/netherbed.yml', 'eraser/**', '.github/workflows/eraser.yml', 'newyear/**', '.github/workflows/newyear.yml', 'clearview/**', '.github/workflows/clearview.yml', 'f3f4-1.8/**', '.github/workflows/f3f4.yml']
+    paths-ignore: ['pentacyano/**', '.github/workflows/pentacyano.yml', 'yescola/**', '.github/workflows/yescola.yml', 'tamecreeper/**', '.github/workflows/tamecreeper.yml', 'calmcreepers/**', '.github/workflows/calmcreepers.yml', 'eternalrgb/**', '.github/workflows/eternalrgb.yml', 'woolsigns/**', '.github/workflows/woolsigns.yml', 'woolstairs/**', '.github/workflows/woolstairs.yml', 'sitstairs/**', '.github/workflows/sitstairs.yml', 'daycounter/**', '.github/workflows/daycounter.yml', 'netherbed/**', '.github/workflows/netherbed.yml', 'eraser/**', '.github/workflows/eraser.yml', 'newyear/**', '.github/workflows/newyear.yml', 'clearview/**', '.github/workflows/clearview.yml', 'f3f4-1.8/**', '.github/workflows/f3f4.yml']
 permissions:
   contents: write
 jobs:
