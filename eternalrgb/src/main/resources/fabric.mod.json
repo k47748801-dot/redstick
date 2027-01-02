@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "eternalrgb",
+  "version": "1.0.0",
+  "name": "EternalRGB",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.eternalrgb.EternalRgbMod"
+    ],
+    "client": [
+      "com.example.eternalrgb.EternalRgbClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "eternalrgb.mixins.json"
+  ]
+}
