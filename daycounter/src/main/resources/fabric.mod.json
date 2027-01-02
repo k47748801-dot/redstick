@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "daycounter",
+  "version": "1.0.0",
+  "name": "Счётчик дней",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.daycounter.DayCounterClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
