@@ -1,5 +1,7 @@
 {
   "item.pentacyano.pentacyano": "pentacyanocyclopentadiene",
   "item.pentacyano.pentacyano.hint": "ПКМ по мобу: исказить и стереть",
-  "subtitles.pentacyano.penta": "Помехи"
+  "subtitles.pentacyano.penta": "Помехи",
+  "pentacyano.start": "Началось… Остановить: /pentacyanocyclopentadiene stop",
+  "pentacyano.stop": "Искажение остановлено"
 }

@@ -32,6 +32,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd build/libs
-          zip pentacyano-mod.zip pentacyano-1.0.0.jar
-          gh release create pentacyano-v1.0.0 pentacyano-1.0.0.jar pentacyano-mod.zip --target "$GITHUB_SHA" --title "Pentacyano 1.0.0" --notes "Minecraft 1.21.1 Fabric" --latest=false \
-            || gh release upload pentacyano-v1.0.0 pentacyano-1.0.0.jar pentacyano-mod.zip --clobber
+          zip pentacyano-mod.zip pentacyano-1.1.0.jar
+          gh release create pentacyano-v1.1.0 pentacyano-1.1.0.jar pentacyano-mod.zip --target "$GITHUB_SHA" --title "Pentacyano 1.1.0" --notes "Minecraft 1.21.1 Fabric" --latest=false \
+            || gh release upload pentacyano-v1.1.0 pentacyano-1.1.0.jar pentacyano-mod.zip --clobber

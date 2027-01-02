@@ -4,5 +4,13 @@
       "pentacyano:penta"
     ],
     "subtitle": "subtitles.pentacyano.penta"
+  },
+  "long": {
+    "sounds": [
+      {
+        "name": "pentacyano:long",
+        "stream": true
+      }
+    ]
   }
 }
