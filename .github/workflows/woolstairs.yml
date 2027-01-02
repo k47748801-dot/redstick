@@ -1,0 +1,37 @@
+name: woolstairs
+on:
+  workflow_dispatch:
+  push:
+    paths: ['woolstairs/**', '.github/workflows/woolstairs.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: woolstairs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10'
+      - run: gradle build
+      - name: check that the game starts
+        timeout-minutes: 12
+        run: |
+          set -o pipefail
+          SMOKE=1 xvfb-run -a gradle runClient 2>&1 | tee smoke.log
+          grep -q "SMOKE OK" smoke.log
+      - name: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd build/libs
+          zip woolstairs-mod.zip woolstairs-1.0.0.jar
+          gh release create woolstairs-v1.0.0 woolstairs-1.0.0.jar woolstairs-mod.zip --target "$GITHUB_SHA" --title "Wool stairs 1.0.0" --notes "Minecraft 1.21.1 Fabric" --latest=false \
+            || gh release upload woolstairs-v1.0.0 woolstairs-1.0.0.jar woolstairs-mod.zip --clobber

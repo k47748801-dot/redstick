@@ -1,0 +1,22 @@
+{
+ "schemaVersion": 1,
+ "id": "woolstairs",
+ "version": "1.0.0",
+ "name": "Шерстяные ступеньки",
+ "environment": "*",
+ "entrypoints": {
+  "main": [
+   "com.example.woolstairs.WoolStairs",
+   "com.example.woolstairs.SitMod"
+  ],
+  "client": [
+   "com.example.woolstairs.SitClient"
+  ]
+ },
+ "depends": {
+  "fabricloader": ">=0.16.0",
+  "minecraft": "1.21.1",
+  "java": ">=21",
+  "fabric-api": "*"
+ }
+}
